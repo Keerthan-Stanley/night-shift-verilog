@@ -1,0 +1,97 @@
+{
+  "queue": [
+    {
+      "name": "counter",
+      "status": "passed",
+      "attempts": 2,
+      "mutantsTotal": 4,
+      "mutantsKilled": 4,
+      "killRate": 1,
+      "lastFeedback": "Mutation verification passed."
+    },
+    {
+      "name": "shift_register",
+      "status": "passed",
+      "attempts": 3,
+      "mutantsTotal": 4,
+      "mutantsKilled": 4,
+      "killRate": 1,
+      "lastFeedback": "Mutation verification passed."
+    },
+    {
+      "name": "alu",
+      "status": "passed",
+      "attempts": 1,
+      "mutantsTotal": 4,
+      "mutantsKilled": 4,
+      "killRate": 1,
+      "lastFeedback": "Mutation verification passed."
+    },
+    {
+      "name": "sync_fifo",
+      "status": "needs-human",
+      "attempts": 3,
+      "mutantsTotal": 0,
+      "mutantsKilled": 0,
+      "killRate": 0,
+      "lastFeedback": "Original testbench failed or failed to compile. Output:\n=== STARTING SYNC_FIFO TESTBENCH ===\r\nPASS: Initial state correct.\r\n--- Test 1: Single Write & Read ---\r\nPASS: Single write and read successful.\r\n--- Test 2: Fill to Full Capacity ---\r\nPASS: FIFO filled correctly to capacity.\r\n--- Test 3: Overflow Protection ---\r\n--- Test 4: Empty the FIFO & Data Verification ---\r\nPASS: FIFO emptied and data sequence verified.\r\n--- Test 5: Underflow Protection ---\r\nPASS: Underflow protection verified.\r\n--- Test 6: Simultaneous Read and Write ---\r\nFAIL: Simultaneous R/W sequence read mismatch! Expected=8h33, Got=8h44\r\n--- Test 7: Mid-operation Reset ---\r\nPASS: Mid-operation reset successful.\r\n========================================\r\n===    TEST FAILED: 1 errors       ===\r\n========================================\r\nD:\\Projects\\night-shift-verilog\\testbenches\\sync_fifo_tb.v:290: $finish called at 687000 (1ps)\r\n\n"
+    },
+    {
+      "name": "edge_detector",
+      "status": "passed",
+      "attempts": 2,
+      "mutantsTotal": 3,
+      "mutantsKilled": 3,
+      "killRate": 1,
+      "lastFeedback": "Mutation verification passed."
+    },
+    {
+      "name": "parity_checker",
+      "status": "passed",
+      "attempts": 3,
+      "mutantsTotal": 4,
+      "mutantsKilled": 3,
+      "killRate": 0.75,
+      "lastFeedback": "Mutation verification passed."
+    },
+    {
+      "name": "mux",
+      "status": "passed",
+      "attempts": 1,
+      "mutantsTotal": 2,
+      "mutantsKilled": 1,
+      "killRate": 0.5,
+      "lastFeedback": "Mutation verification passed."
+    },
+    {
+      "name": "decoder",
+      "status": "passed",
+      "attempts": 1,
+      "mutantsTotal": 3,
+      "mutantsKilled": 2,
+      "killRate": 0.6666666666666666,
+      "lastFeedback": "Mutation verification passed."
+    },
+    {
+      "name": "pwm_timer",
+      "status": "passed",
+      "attempts": 2,
+      "mutantsTotal": 3,
+      "mutantsKilled": 3,
+      "killRate": 1,
+      "lastFeedback": "Mutation verification passed."
+    },
+    {
+      "name": "seq_detector_fsm",
+      "status": "passed",
+      "attempts": 2,
+      "mutantsTotal": 2,
+      "mutantsKilled": 1,
+      "killRate": 0.5,
+      "lastFeedback": "Mutation verification passed."
+    }
+  ],
+  "currentIndex": 10,
+  "sweepCount": 76,
+  "startTime": 1798029926943
+}
