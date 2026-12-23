@@ -1,0 +1,25 @@
+{
+  "name": "night-shift-verilog",
+  "version": "1.0.0",
+  "description": "Sandboxed Software Engineer for Night Shift Verilog: automated Verilog testbench writer, Verifier with deterministic mutation testing, and crash-safe shift runner.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "tsx quickstart.ts",
+    "dry-run": "tsx quickstart.ts --dry-run",
+    "shift": "tsx quickstart.ts",
+    "test": "node --test --import tsx/esm tests/**/*.test.ts",
+    "typecheck": "tsc --noEmit",
+    "check:scaffold": "tsx scripts/check-scaffold.ts"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "^1.9.0",
+    "@future-agi/omega-memory": "^1.9.0",
+    "@future-agi/omega-sdk": "^1.9.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.5.0"
+  }
+}

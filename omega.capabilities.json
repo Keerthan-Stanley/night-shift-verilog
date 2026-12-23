@@ -1,0 +1,29 @@
+{
+  "protocol": "omega-project-capabilities/v0",
+  "metadata": {
+    "source": "night-shift-verilog",
+    "agentId": "night-shift-verilog",
+    "note": "Workspace tools are implemented in tools.ts; skills are registered in skills.ts."
+  },
+  "tools": [],
+  "skills": [
+    {
+      "name": "repo-inspection",
+      "version": "1.0.0",
+      "description": "Inspect Verilog modules and workspace files using workspace-confined tools.",
+      "instructions": "Read the target Verilog-2001 module before generating a self-checking testbench.",
+      "metadata": {
+        "source": "night-shift-verilog"
+      }
+    },
+    {
+      "name": "test-driven-debugging",
+      "version": "1.0.0",
+      "description": "Iterate on Verilog testbenches using deterministic Verifier compiler and mutant-kill feedback.",
+      "instructions": "Fix compile errors, timeouts, and missed mutants reported by the Verifier.",
+      "metadata": {
+        "source": "night-shift-verilog"
+      }
+    }
+  ]
+}

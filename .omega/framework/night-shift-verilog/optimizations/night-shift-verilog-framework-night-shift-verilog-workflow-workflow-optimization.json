@@ -1,0 +1,43 @@
+{
+  "agents": [
+    "../agents/night-shift-verilog.json"
+  ],
+  "candidates": [
+    {
+      "agents": [
+        "../agents/night-shift-verilog.json"
+      ],
+      "description": "Baseline candidate generated from a code-first Omega workflow.",
+      "id": "night-shift-verilog-workflow-baseline",
+      "metadata": {
+        "omega": {
+          "framework": {
+            "bundleId": "night-shift-verilog-framework",
+            "role": "baseline",
+            "workflowId": "night-shift-verilog-workflow"
+          }
+        }
+      },
+      "workflow": "../workflows/night-shift-verilog-workflow.json"
+    }
+  ],
+  "constraints": {
+    "maxFailedSuites": 0,
+    "minImprovement": 0,
+    "minScore": 1,
+    "requireAllPassed": true
+  },
+  "id": "night-shift-verilog-framework-night-shift-verilog-workflow-workflow-optimization",
+  "metadata": {
+    "omega": {
+      "framework": {
+        "bundleId": "night-shift-verilog-framework",
+        "optimizer": "workflow",
+        "workflowId": "night-shift-verilog-workflow"
+      }
+    }
+  },
+  "workflowEvalSuites": [
+    "../workflow-evals/night-shift-verilog-framework-night-shift-verilog-workflow-workflow-eval.json"
+  ]
+}
