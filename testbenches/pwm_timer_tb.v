@@ -1,20 +1,18 @@
-`timescale 1ns / 1ps
+`timescale 1ns/1ps
 
 module pwm_timer_tb;
 
     parameter WIDTH = 8;
 
-    // Inputs
-    reg clk;
-    reg rst;
-    reg en;
+    // Testbench signals
+    reg             clk;
+    reg             rst;
+    reg             en;
     reg [WIDTH-1:0] period;
     reg [WIDTH-1:0] duty;
-
-    // Outputs
     wire [WIDTH-1:0] counter_val;
-    wire pwm_out;
-    wire period_tick;
+    wire            pwm_out;
+    wire            period_tick;
 
     // Instantiate the Unit Under Test (UUT)
     pwm_timer #(
@@ -30,115 +28,146 @@ module pwm_timer_tb;
         .period_tick(period_tick)
     );
 
-    // Clock generation: 10ns period (100MHz)
+    // Clock generation: 10ns period (100 MHz)
     always #5 clk = ~clk;
 
     // Error tracking
     integer errors = 0;
-    integer cycle_count = 0;
 
-    // Model expected outputs for self-checking
+    // Expected state tracking for self-checking
     reg [WIDTH-1:0] exp_counter;
-    reg exp_pwm;
-    reg exp_tick;
+    reg             exp_pwm;
+    reg             exp_tick;
 
+    // Task to apply reset
+    task apply_reset;
+        begin
+            rst = 1'b1;
+            en = 1'b0;
+            period = 8'd0;
+            duty = 8'd0;
+            exp_counter = 8'd0;
+            exp_pwm = 1'b0;
+            exp_tick = 1'b0;
+            #20;
+            rst = 1'b0;
+            #10;
+        end
+    endtask
+
+    // Checker logic at every clock edge
     always @(posedge clk) begin
-        if (rst) begin
-            exp_counter <= {WIDTH{1'b0}};
-            exp_pwm     <= 1'b0;
-            exp_tick    <= 1'b0;
-        end else if (en) begin
-            // Next-state logic mirroring the DUT
-            // Note: The DUT uses synchronous check: counter_val >= period
-            if (counter_val >= period) begin
-                exp_counter <= {WIDTH{1'b0}};
-                exp_tick    <= 1'b1;
+        if (!rst) begin
+            if (en) begin
+                // Predict next state based on current UUT inputs / sampled values
+                if (counter_val >= period) begin
+                    exp_counter = 8'd0;
+                    exp_tick = 1'b1;
+                end else begin
+                    exp_counter = counter_val + 1'b1;
+                    exp_tick = 1'b0;
+                end
+                exp_pwm = (counter_val < duty);
             end else begin
-                exp_counter <= counter_val + 1'b1;
-                exp_tick    <= 1'b0;
+                exp_pwm = 1'b0;
+                exp_tick = 1'b0;
             end
-            exp_pwm <= (counter_val < duty);
         end else begin
-            exp_pwm     <= 1'b0;
-            exp_tick    <= 1'b0;
+            exp_counter = 8'd0;
+            exp_pwm = 1'b0;
+            exp_tick = 1'b0;
         end
     end
 
-    // Checking block on negative edge to allow signals to settle
+    // Monitor and check outputs after non-blocking updates settle
     always @(negedge clk) begin
-        if (!rst && cycle_count > 5) begin
+        if (!rst) begin
             // Check counter_val
-            if (counter_val !== exp_counter) begin
-                $display("ERROR: Time=%0t | period=%0d duty=%0d en=%0d rst=%0d | Got: count=%0d pwm=%0b tick=%0b | Expected: count=%0d pwm=%0b tick=%0b",
-                         $time, period, duty, en, rst, counter_val, pwm_out, period_tick, exp_counter, exp_pwm, exp_tick);
+            if (en && (counter_val !== exp_counter)) begin
+                $display("ERROR: Time %0t | counter_val mismatch: Expected %0d, Got %0d", 
+                         $time, exp_counter, counter_val);
                 errors = errors + 1;
             end
             // Check pwm_out
-            else if (pwm_out !== exp_pwm) begin
-                $display("ERROR: Time=%0t | period=%0d duty=%0d en=%0d rst=%0d | Got: count=%0d pwm=%0b tick=%0b | Expected: count=%0d pwm=%0b tick=%0b",
-                         $time, period, duty, en, rst, counter_val, pwm_out, period_tick, exp_counter, exp_pwm, exp_tick);
+            if (pwm_out !== exp_pwm) begin
+                $display("ERROR: Time %0t | pwm_out mismatch: Expected %b, Got %b (counter=%0d, duty=%0d)", 
+                         $time, exp_pwm, pwm_out, counter_val, duty);
                 errors = errors + 1;
             end
             // Check period_tick
-            else if (period_tick !== exp_tick) begin
-                $display("ERROR: Time=%0t | period=%0d duty=%0d en=%0d rst=%0d | Got: count=%0d pwm=%0b tick=%0b | Expected: count=%0d pwm=%0b tick=%0b",
-                         $time, period, duty, en, rst, counter_val, pwm_out, period_tick, exp_counter, exp_pwm, exp_tick);
+            if (period_tick !== exp_tick) begin
+                $display("ERROR: Time %0t | period_tick mismatch: Expected %b, Got %b (counter=%0d, period=%0d)", 
+                         $time, exp_tick, period_tick, counter_val, period);
                 errors = errors + 1;
             end
         end
-        cycle_count = cycle_count + 1;
     end
 
     initial begin
-        // Initialize Signals
-        clk = 0;
-        rst = 1;
-        en = 0;
-        period = 8'd5;
-        duty = 8'd2;
+        // Initialize signals
+        clk = 1'b0;
+        rst = 1'b0;
+        en  = 1'b0;
+        period = 8'd0;
+        duty   = 8'd0;
 
         $display("INFO: Starting PWM Timer Testbench...");
 
-        // Hold reset for 20ns
-        #20;
-        rst = 0;
-        
-        // Test case 1: Disabled state
-        #40;
+        // Test 1: Reset behavior
+        apply_reset();
         if (counter_val !== 0 || pwm_out !== 0 || period_tick !== 0) begin
-            $display("ERROR: Disabled state failed. Got count=%0d pwm=%0b tick=%0b", counter_val, pwm_out, period_tick);
+            $display("ERROR: Reset state invalid!");
             errors = errors + 1;
         end
 
-        // Test case 2: Enable with period=5, duty=2
-        en = 1;
-        #200;
+        // Test 2: Enable disabled behavior (en = 0)
+        en = 0;
+        period = 8'd5;
+        duty = 8'd3;
+        #30;
+        if (pwm_out !== 0 || period_tick !== 0) begin
+            $display("ERROR: Outputs active while en = 0!");
+            errors = errors + 1;
+        end
 
-        // Test case 3: Change period and duty dynamically (period=3, duty=1)
-        period = 8'd3;
-        duty = 8'd1;
+        // Test 3: Normal Operation (Period = 5, Duty = 3)
+        $display("INFO: Running normal operation test (Period=5, Duty=3)");
+        en = 1;
+        period = 8'd5;
+        duty = 8'd3;
+        #100; // Run for 10 clock cycles
+
+        // Test 4: Dynamic reconfiguration of Period and Duty
+        $display("INFO: Reconfiguring period and duty dynamically (Period=9, Duty=4)");
+        period = 8'd9;
+        duty = 8'd4;
         #150;
 
-        // Test case 4: 0% duty cycle
+        // Test 5: Corner Case - Duty = 0 (PWM should always be 0)
+        $display("INFO: Testing corner case Duty = 0");
         duty = 8'd0;
-        #100;
-
-        // Test case 5: 100% duty cycle
-        duty = 8'd10;
-        period = 8'd5;
-        #100;
-
-        // Test case 6: Apply synchronous/asynchronous reset mid-operation
-        rst = 1;
-        #20;
-        rst = 0;
+        period = 8'd4;
         #60;
 
-        // Final results report
+        // Test 6: Corner Case - Duty >= Period (PWM should always be 1, except maybe at rollover)
+        $display("INFO: Testing corner case Duty >= Period");
+        period = 8'd4;
+        duty = 8'd10; // Greater than period
+        #60;
+
+        // Test 7: Assert Reset mid-operation
+        $display("INFO: Testing mid-operation reset");
+        rst = 1'b1;
+        #20;
+        rst = 1'b0;
+        #40;
+
+        // Final Results
+        #20;
         if (errors == 0) begin
-            $display("INFO: SIMULATION PASSED");
+            $display("TESTBENCH PASSED: All checks completed successfully.");
         end else begin
-            $display("ERROR: SIMULATION FAILED with %0d errors", errors);
+            $display("TESTBENCH FAILED: Detected %0d errors.", errors);
         end
 
         $finish;

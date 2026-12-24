@@ -1,996 +1,1360 @@
-[2026-12-23T12:45:26.945Z] Starting night shift runner. Model: google:gemini-3.5-flash-lite, Offline: false
-[2026-12-23T12:45:26.953Z] Processing module: counter (attempt 1)
-[2026-12-23T12:45:40.173Z] Module counter verification failed: Original testbench failed or failed to compile. Output:
-INFO: Starting Counter Testbench
-PASS: Test 1 (Synchronous Reset) passed.
-FAIL: Test 2 (Count Up) failed. Expected count=5, got count=6, zero=0
-D:\Projects\night-shift-verilog\testbenches\counter_tb.v:75: $finish called at 76000 (1ps)
+[2026-12-23T19:00:45.458Z] Starting night shift runner. Model: google:gemini-3.5-flash-lite, Offline: false
+[2026-12-23T19:00:45.460Z] Processing module: counter (attempt 1)
+[2026-12-23T19:00:54.467Z] Module counter PASSED verification. Kill rate: 100.0%
+[2026-12-23T19:00:54.469Z] Processing module: shift_register (attempt 1)
+[2026-12-23T19:01:03.368Z] Module shift_register verification failed: Original testbench failed or failed to compile. Output:
+--- Starting Shift Register Testbench ---
+PASS: Time 16000 | q = 000000000, serial_out = 0 matches expected
+PASS: Time 36000 | q = 010101010, serial_out = 0 matches expected
+FAIL: Time 56000 | Expected q = 011010101, serial_out = 0 | Got q = 011101010, serial_out = 0
+D:\Projects\night-shift-verilog\testbenches\shift_register_tb.v:45: $finish called at 56000 (1ps)
 
 
-[2026-12-23T12:45:50.402Z] Module counter PASSED verification. Kill rate: 100.0%
-[2026-12-23T12:45:50.404Z] Processing module: shift_register (attempt 1)
-[2026-12-23T12:46:03.741Z] Module shift_register verification failed: Original testbench failed or failed to compile. Output:
-PASS: Test 1: Synchronous Reset - q: 00000000, serial_out: 0
-PASS: Test 2: Parallel Load - q: 10110101, serial_out: 1
-FAIL: Test 3a: Shift Right (1st shift) - q: expected 11011010, got 11011010 | serial_out: expected 1, got 0
-D:\Projects\night-shift-verilog\testbenches\shift_register_tb.v:46: $finish called at 66000 (1ps)
+[2026-12-23T19:01:11.773Z] Module shift_register verification failed: Original testbench failed or failed to compile. Output:
+--- Starting Shift Register Testbench ---
+PASS: Time 16000 | q = 00000000, serial_out = 0 matches expected
+PASS: Time 36000 | q = 10101010, serial_out = 0 matches expected
+FAIL: Time 56000 | Expected q = 11010101, serial_out = 1 | Got q = 11101010, serial_out = 0
+D:\Projects\night-shift-verilog\testbenches\shift_register_tb.v:47: $finish called at 56000 (1ps)
 
 
-[2026-12-23T12:46:09.762Z] Module shift_register verification failed: Mutation kill rate 25.0% is below threshold 50.0%. Surviving mutants:
+[2026-12-23T19:01:17.957Z] Module shift_register PASSED verification. Kill rate: 100.0%
+[2026-12-23T19:01:17.961Z] Processing module: alu (attempt 1)
+[2026-12-23T19:01:23.503Z] Module alu PASSED verification. Kill rate: 75.0%
+[2026-12-23T19:01:23.507Z] Processing module: sync_fifo (attempt 1)
+[2026-12-23T19:01:35.134Z] Module sync_fifo verification failed: Original testbench failed or failed to compile. Output:
+D:\Projects\night-shift-verilog\testbenches\sync_fifo_tb.v:145: syntax error
+D:\Projects\night-shift-verilog\testbenches\sync_fifo_tb.v:145: error: malformed statement
+D:\Projects\night-shift-verilog\testbenches\sync_fifo_tb.v:173: syntax error
+D:\Projects\night-shift-verilog\testbenches\sync_fifo_tb.v:173: error: malformed statement
+
+[2026-12-23T19:01:40.957Z] Module sync_fifo verification failed: Mutation kill rate 25.0% is below threshold 50.0%. Surviving mutants:
 Mutant eq_neq survived (testbench still passed on mutant).
 Mutant add_sub survived (testbench still passed on mutant).
 Mutant change_constant survived (testbench still passed on mutant).
-[2026-12-23T12:46:31.861Z] Module shift_register PASSED verification. Kill rate: 100.0%
-[2026-12-23T12:46:31.864Z] Processing module: alu (attempt 1)
-[2026-12-23T12:46:46.684Z] Module alu PASSED verification. Kill rate: 100.0%
-[2026-12-23T12:46:46.686Z] Processing module: sync_fifo (attempt 1)
-[2026-12-23T12:47:04.273Z] Module sync_fifo verification failed: Original testbench failed or failed to compile. Output:
-=== STARTING SYNC_FIFO TESTBENCH ===
---- Test 1: Single Write & Read ---
---- Test 2: Fill to Full Capacity ---
---- Test 3: Overflow Protection ---
---- Test 4: Empty the FIFO ---
---- Test 5: Underflow Protection ---
---- Test 6: Simultaneous Read and Write ---
-FAIL: Pop mismatch! Expected=11, Got=22 at Time=506000
-FAIL: Pop mismatch! Expected=22, Got=33 at Time=526000
-FAIL: Pop mismatch! Expected=22, Got=33 at Time=546000
---- Test 7: Mid-operation Reset ---
-========================================
-===    TEST FAILED: 3 errors       ===
-========================================
-D:\Projects\night-shift-verilog\testbenches\sync_fifo_tb.v:238: $finish called at 635000 (1ps)
+[2026-12-23T19:01:48.677Z] Module sync_fifo verification failed: Original testbench failed or failed to compile. Output:
+INFO: Starting exhaustive synchronous FIFO tests...
+FAIL: Data mismatch! Expected: a1, Got: a2 at index 1
+FAIL: Data mismatch! Expected: a2, Got: a4 at index 2
+FAIL: Data mismatch! Expected: a3, Got: a6 at index 3
+FAIL: FIFO became empty prematurely at read 4
+FAIL: Data mismatch! Expected: a4, Got: a7 at index 4
+FAIL: FIFO became empty prematurely at read 5
+FAIL: Data mismatch! Expected: a5, Got: a7 at index 5
+FAIL: FIFO became empty prematurely at read 6
+FAIL: Data mismatch! Expected: a6, Got: a7 at index 6
+FAIL: FIFO became empty prematurely at read 7
+FAIL: sync_fifo failed with 10 errors.
+D:\Projects\night-shift-verilog\testbenches\sync_fifo_tb.v:215: $finish called at 415000 (1ps)
 
 
-[2026-12-23T12:47:25.140Z] Module sync_fifo verification failed: Original testbench failed or failed to compile. Output:
-=== STARTING SYNC_FIFO TESTBENCH ===
---- Test 1: Single Write & Read ---
---- Test 2: Fill to Full Capacity ---
-FAIL: FIFO should be full after 8 writes.
---- Test 3: Overflow Protection ---
---- Test 4: Empty the FIFO ---
-FAIL: Pop mismatch at index 0! Expected=00000010, Got=11
-FAIL: Pop mismatch at index 2! Expected=00000012, Got=13
-FAIL: Pop mismatch at index 4! Expected=00000014, Got=15
-FAIL: Pop mismatch at index 6! Expected=00000016, Got=17
---- Test 5: Underflow Protection ---
---- Test 6: Simultaneous Read and Write ---
-FAIL: Simultaneous R/W read mismatch! Expected=8h11, Got=00
-FAIL: Simultaneous R/W sequence read mismatch! Expected=8h22, Got=11
-FAIL: Simultaneous R/W sequence read mismatch! Expected=8h33, Got=11
---- Test 7: Mid-operation Reset ---
-========================================
-===    TEST FAILED: 8 errors       ===
-========================================
-D:\Projects\night-shift-verilog\testbenches\sync_fifo_tb.v:265: $finish called at 505000 (1ps)
-
-
-[2026-12-23T12:47:46.208Z] Module sync_fifo verification failed: Original testbench failed or failed to compile. Output:
-=== STARTING SYNC_FIFO TESTBENCH ===
-PASS: Initial state correct.
---- Test 1: Single Write & Read ---
-PASS: Single write and read successful.
---- Test 2: Fill to Full Capacity ---
-PASS: FIFO filled correctly to capacity.
---- Test 3: Overflow Protection ---
---- Test 4: Empty the FIFO & Data Verification ---
-PASS: FIFO emptied and data sequence verified.
---- Test 5: Underflow Protection ---
-PASS: Underflow protection verified.
---- Test 6: Simultaneous Read and Write ---
-FAIL: Simultaneous R/W sequence read mismatch! Expected=8h33, Got=8h44
---- Test 7: Mid-operation Reset ---
-PASS: Mid-operation reset successful.
-========================================
-===    TEST FAILED: 1 errors       ===
-========================================
-D:\Projects\night-shift-verilog\testbenches\sync_fifo_tb.v:290: $finish called at 687000 (1ps)
-
-
-[2026-12-23T12:47:47.720Z] Module sync_fifo marked NEEDS-HUMAN after max retries.
-[2026-12-23T12:47:47.725Z] Processing module: edge_detector (attempt 1)
-[2026-12-23T12:47:58.639Z] Module edge_detector verification failed: Original testbench failed or failed to compile. Output:
-=== START OF EDGE DETECTOR TESTBENCH ===
+[2026-12-23T19:01:50.178Z] Module sync_fifo marked NEEDS-HUMAN after max retries.
+[2026-12-23T19:01:50.198Z] Processing module: edge_detector (attempt 1)
+[2026-12-23T19:01:59.019Z] Module edge_detector verification failed: Original testbench failed or failed to compile. Output:
 VCD info: dumpfile edge_detector.vcd opened for output.
-PASS: Reset verified at time 6000
-PASS: Reset verified at time 16000
---- Released Reset ---
-PASS: Time 26000 | sig_in=0 prev=0 | Correctly got (rise=0, fall=0)
-PASS: Time 36000 | sig_in=0 prev=0 | Correctly got (rise=0, fall=0)
-PASS: Time 46000 | sig_in=1 prev=0 | Correctly got (rise=1, fall=0)
-FAIL: Time 56000 | sig_in=1 prev=1 | Got (rise=0, fall=0) | Expected (rise=1, fall=0)
-PASS: Time 66000 | sig_in=1 prev=1 | Correctly got (rise=0, fall=0)
-PASS: Time 76000 | sig_in=0 prev=1 | Correctly got (rise=0, fall=1)
-FAIL: Time 86000 | sig_in=0 prev=0 | Got (rise=0, fall=0) | Expected (rise=0, fall=1)
-PASS: Time 96000 | sig_in=1 prev=0 | Correctly got (rise=1, fall=0)
-FAIL: Time 106000 | sig_in=0 prev=1 | Got (rise=0, fall=1) | Expected (rise=0, fall=0)
-FAIL: Time 116000 | sig_in=1 prev=0 | Got (rise=1, fall=0) | Expected (rise=0, fall=0)
-FAIL: Time 126000 | sig_in=1 prev=1 | Got (rise=0, fall=0) | Expected (rise=1, fall=0)
-PASS: Time 136000 | sig_in=0 prev=1 | Correctly got (rise=0, fall=1)
-FAIL: Time 146000 | sig_in=0 prev=0 | Got (rise=0, fall=0) | Expected (rise=0, fall=1)
---- Testing Asynchronous/Synchronous Reset during run ---
-PASS: Reset successfully cleared outputs during operation.
-PASS: Time 166000 | sig_in=0 prev=0 | Correctly got (rise=0, fall=0)
-PASS: Time 176000 | sig_in=1 prev=0 | Correctly got (rise=1, fall=0)
-=== TESTBENCH FAILED: 6 / 17 ERRORS DETECTED ===
-D:\Projects\night-shift-verilog\testbenches\edge_detector_tb.v:146: $finish called at 196000 (1ps)
+PASS: Reset state correct at time 12000
+PASS: eady Low at time 26000 | sig_in=0 | rise=0, fall=0
+PASS: ing Edge at time 36000 | sig_in=1 | rise=1, fall=0
+PASS: ady High at time 46000 | sig_in=1 | rise=0, fall=0
+PASS: ing Edge at time 56000 | sig_in=0 | rise=0, fall=1
+PASS: gle Rise at time 66000 | sig_in=1 | rise=1, fall=0
+PASS: gle Fall at time 76000 | sig_in=0 | rise=0, fall=1
+PASS: set Rise at time 86000 | sig_in=1 | rise=1, fall=0
+FAIL: Synchronous Reset during operation failed at time 95000
+D:\Projects\night-shift-verilog\testbenches\edge_detector_tb.v:101: $finish called at 95000 (1ps)
 
 
-[2026-12-23T12:48:12.800Z] Module edge_detector PASSED verification. Kill rate: 100.0%
-[2026-12-23T12:48:12.802Z] Processing module: parity_checker (attempt 1)
-[2026-12-23T12:48:15.712Z] Module parity_checker verification failed: Mutation kill rate 25.0% is below threshold 50.0%. Surviving mutants:
-Mutant eq_neq survived (testbench still passed on mutant).
-Mutant add_sub survived (testbench still passed on mutant).
-Mutant change_constant survived (testbench still passed on mutant).
-[2026-12-23T12:48:27.094Z] Module parity_checker verification failed: Original testbench failed or failed to compile. Output:
-D:\Projects\night-shift-verilog\testbenches\parity_checker_tb.v:63: error: Variable declaration in unnamed block requires SystemVerilog.
-
-[2026-12-23T12:48:38.041Z] Module parity_checker PASSED verification. Kill rate: 75.0%
-[2026-12-23T12:48:38.044Z] Processing module: mux (attempt 1)
-[2026-12-23T12:48:47.013Z] Module mux PASSED verification. Kill rate: 50.0%
-[2026-12-23T12:48:47.017Z] Processing module: decoder (attempt 1)
-[2026-12-23T12:48:53.364Z] Module decoder PASSED verification. Kill rate: 66.7%
-[2026-12-23T12:48:53.367Z] Processing module: pwm_timer (attempt 1)
-[2026-12-23T12:49:03.799Z] Module pwm_timer verification failed: Original testbench failed or failed to compile. Output:
-INFO: Starting PWM Timer Testbench...
-ERROR: Time=128000 | period=3 duty=1 en=1 rst=0 | Got: count=2 pwm=0 tick=0 | Expected: count=2 pwm=1 tick=0
-ERROR: Asynchronous reset failed. counter=2 pwm=1 tick=0
-
-SIMULATION FAILED with 2 errors
-D:\Projects\night-shift-verilog\testbenches\pwm_timer_tb.v:167: $finish called at 284000 (1ps)
+[2026-12-23T19:02:10.605Z] Module edge_detector PASSED verification. Kill rate: 100.0%
+[2026-12-23T19:02:10.610Z] Processing module: parity_checker (attempt 1)
+[2026-12-23T19:02:21.628Z] Module parity_checker PASSED verification. Kill rate: 75.0%
+[2026-12-23T19:02:21.631Z] Processing module: mux (attempt 1)
+[2026-12-23T19:02:29.308Z] Module mux PASSED verification. Kill rate: 50.0%
+[2026-12-23T19:02:29.312Z] Processing module: decoder (attempt 1)
+[2026-12-23T19:02:37.630Z] Module decoder PASSED verification. Kill rate: 66.7%
+[2026-12-23T19:02:37.633Z] Processing module: pwm_timer (attempt 1)
+[2026-12-23T19:02:47.065Z] Module pwm_timer PASSED verification. Kill rate: 100.0%
+[2026-12-23T19:02:47.095Z] Processing module: seq_detector_fsm (attempt 1)
+[2026-12-23T19:02:53.216Z] Module seq_detector_fsm verification failed: Original testbench failed or failed to compile. Output:
+INFO: Starting Sequence Detector FSM Testbench
+ERROR: FAIL - Pattern 1011 not detected correctly
+D:\Projects\night-shift-verilog\testbenches\seq_detector_fsm_tb.v:61: $finish called at 75000 (1ps)
 
 
-[2026-12-23T12:49:14.175Z] Module pwm_timer PASSED verification. Kill rate: 100.0%
-[2026-12-23T12:49:14.178Z] Processing module: seq_detector_fsm (attempt 1)
-[2026-12-23T12:49:21.998Z] Module seq_detector_fsm verification failed: Original testbench failed or failed to compile. Output:
-VCD info: dumpfile seq_detector_fsm.vcd opened for output.
-INFO: Starting test vectors...
-FAIL:       TC1: Simple 1011 detection | Expected detected = 1, Got = 0 at time                58000
-FAIL:        TC2: Zero after detection | Expected detected = 0, Got = 1 at time                68000
-FAIL:     TC3a: First overlapping 1011 | Expected detected = 1, Got = 0 at time               108000
-FAIL:    TC3b: Second overlapping 1011 | Expected detected = 1, Got = 0 at time               138000
-FAIL:  TC4: Complex overlapping 101011 | Expected detected = 1, Got = 0 at time               198000
-PASS: d not detect after mid-seq reset | detected = 0 as expected
-FAIL: 6: Noise stream with 1011 at end | Expected detected = 1, Got = 0 at time               348000
---- TEST FAILED: 6 errors encountered ---
-D:\Projects\night-shift-verilog\testbenches\seq_detector_fsm_tb.v:136: $finish called at 368000 (1ps)
-
-
-[2026-12-23T12:49:25.430Z] Module seq_detector_fsm PASSED verification. Kill rate: 50.0%
-[2026-12-23T12:49:25.433Z] Starting re-verification sweep #1
-[2026-12-23T12:49:26.212Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T12:49:26.942Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T12:49:27.768Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T12:49:28.572Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T12:49:29.478Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T12:49:30.036Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T12:49:30.790Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T12:49:31.679Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T12:49:32.269Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T12:49:32.273Z] Sweep #1 complete. Waiting 180s before next sweep.
-[2026-12-23T12:52:32.276Z] Starting re-verification sweep #2
-[2026-12-23T12:52:32.852Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T12:52:33.447Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T12:52:33.921Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T12:52:34.382Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T12:52:35.092Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T12:52:35.572Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T12:52:36.071Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T12:52:36.653Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T12:52:37.167Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T12:52:37.170Z] Sweep #2 complete. Waiting 180s before next sweep.
-[2026-12-23T12:55:37.185Z] Starting re-verification sweep #3
-[2026-12-23T12:55:37.865Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T12:55:38.577Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T12:55:39.382Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T12:55:40.065Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T12:55:40.921Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T12:55:41.432Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T12:55:42.028Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T12:55:42.767Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T12:55:43.201Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T12:55:43.203Z] Sweep #3 complete. Waiting 180s before next sweep.
-[2026-12-23T12:58:43.213Z] Starting re-verification sweep #4
-[2026-12-23T12:58:43.823Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T12:58:44.467Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T12:58:45.161Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T12:58:45.791Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T12:58:46.477Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T12:58:47.003Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T12:58:47.666Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T12:58:48.223Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T12:58:48.640Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T12:58:48.642Z] Sweep #4 complete. Waiting 180s before next sweep.
-[2026-12-23T13:01:48.651Z] Starting re-verification sweep #5
-[2026-12-23T13:01:49.238Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:01:49.793Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:01:50.362Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:01:51.034Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:01:52.120Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:01:52.784Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:01:53.706Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:01:54.609Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:01:55.095Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:01:55.099Z] Sweep #5 complete. Waiting 180s before next sweep.
-[2026-12-23T13:04:55.108Z] Starting re-verification sweep #6
-[2026-12-23T13:04:55.810Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:04:56.409Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:04:57.143Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:04:57.814Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:04:58.658Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:04:59.091Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:04:59.733Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:05:00.500Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:05:01.001Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:05:01.003Z] Sweep #6 complete. Waiting 180s before next sweep.
-[2026-12-23T13:08:01.014Z] Starting re-verification sweep #7
-[2026-12-23T13:08:01.614Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:08:02.132Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:08:02.706Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:08:03.524Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:08:04.461Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:08:04.988Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:08:05.658Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:08:06.508Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:08:06.988Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:08:06.991Z] Sweep #7 complete. Waiting 180s before next sweep.
-[2026-12-23T13:11:06.992Z] Starting re-verification sweep #8
-[2026-12-23T13:11:07.578Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:11:08.085Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:11:08.655Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:11:09.291Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:11:10.353Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:11:11.068Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:11:11.949Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:11:12.831Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:11:13.336Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:11:13.341Z] Sweep #8 complete. Waiting 180s before next sweep.
-[2026-12-23T13:14:13.357Z] Starting re-verification sweep #9
-[2026-12-23T13:14:13.890Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:14:14.328Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:14:14.780Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:14:15.326Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:14:15.996Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:14:16.305Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:14:16.762Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:14:17.504Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:14:18.083Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:14:18.084Z] Sweep #9 complete. Waiting 180s before next sweep.
-[2026-12-23T13:17:18.092Z] Starting re-verification sweep #10
-[2026-12-23T13:17:18.839Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:17:19.782Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:17:20.860Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:17:21.726Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:17:22.843Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:17:23.301Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:17:24.151Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:17:25.165Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:17:25.554Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:17:25.557Z] Sweep #10 complete. Waiting 180s before next sweep.
-[2026-12-23T13:20:25.570Z] Starting re-verification sweep #11
-[2026-12-23T13:20:26.292Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:20:27.050Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:20:27.909Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:20:28.549Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:20:29.630Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:20:30.256Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:20:30.935Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:20:31.671Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:20:32.234Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:20:32.238Z] Sweep #11 complete. Waiting 180s before next sweep.
-[2026-12-23T13:23:32.249Z] Starting re-verification sweep #12
-[2026-12-23T13:23:32.978Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:23:33.484Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:23:33.947Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:23:34.581Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:23:35.386Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:23:36.050Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:23:36.878Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:23:37.772Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:23:38.491Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:23:38.548Z] Sweep #12 complete. Waiting 180s before next sweep.
-[2026-12-23T13:26:38.552Z] Starting re-verification sweep #13
-[2026-12-23T13:26:39.280Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:26:39.954Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:26:40.692Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:26:41.578Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:26:42.782Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:26:43.423Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:26:44.232Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:26:45.071Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:26:45.630Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:26:45.633Z] Sweep #13 complete. Waiting 180s before next sweep.
-[2026-12-23T13:29:45.635Z] Starting re-verification sweep #14
-[2026-12-23T13:29:46.399Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:29:47.101Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:29:47.847Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:29:48.582Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:29:49.554Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:29:50.250Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:29:51.153Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:29:52.094Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:29:52.753Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:29:52.756Z] Sweep #14 complete. Waiting 180s before next sweep.
-[2026-12-23T13:32:52.761Z] Starting re-verification sweep #15
-[2026-12-23T13:32:53.446Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:32:53.915Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:32:54.499Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:32:54.934Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:32:55.618Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:32:55.860Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:32:56.162Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:32:56.472Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:32:56.699Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:32:56.700Z] Sweep #15 complete. Waiting 180s before next sweep.
-[2026-12-23T13:35:56.701Z] Starting re-verification sweep #16
-[2026-12-23T13:35:57.300Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:35:57.923Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:35:58.538Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:35:59.181Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:36:00.358Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:36:00.782Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:36:01.406Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:36:02.067Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:36:02.475Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:36:02.478Z] Sweep #16 complete. Waiting 180s before next sweep.
-[2026-12-23T13:39:02.485Z] Starting re-verification sweep #17
-[2026-12-23T13:39:03.279Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:39:04.049Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:39:05.122Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:39:06.363Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:39:07.692Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:39:08.454Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:39:09.615Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:39:10.576Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:39:11.341Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:39:11.345Z] Sweep #17 complete. Waiting 180s before next sweep.
-[2026-12-23T13:42:11.351Z] Starting re-verification sweep #18
-[2026-12-23T13:42:12.272Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:42:13.305Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:42:16.228Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:42:17.343Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:42:18.786Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:42:19.591Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:42:20.713Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:42:21.860Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:42:22.694Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:42:22.698Z] Sweep #18 complete. Waiting 180s before next sweep.
-[2026-12-23T13:45:22.700Z] Starting re-verification sweep #19
-[2026-12-23T13:45:23.367Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:45:24.052Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:45:24.817Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:45:25.779Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:45:27.593Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:45:28.175Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:45:29.082Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:45:29.666Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:45:30.169Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:45:30.170Z] Sweep #19 complete. Waiting 180s before next sweep.
-[2026-12-23T13:48:30.183Z] Starting re-verification sweep #20
-[2026-12-23T13:48:30.986Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:48:31.693Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:48:32.467Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:48:33.032Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:48:33.874Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:48:34.331Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:48:35.039Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:48:35.770Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:48:36.249Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:48:36.251Z] Sweep #20 complete. Waiting 180s before next sweep.
-[2026-12-23T13:51:36.261Z] Starting re-verification sweep #21
-[2026-12-23T13:51:37.081Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:51:38.139Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:51:39.232Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:51:40.101Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:51:41.364Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:51:42.089Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:51:42.947Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:51:43.913Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:51:44.619Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:51:44.621Z] Sweep #21 complete. Waiting 180s before next sweep.
-[2026-12-23T13:54:44.628Z] Starting re-verification sweep #22
-[2026-12-23T13:54:45.712Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:54:46.839Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:54:47.985Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:54:49.009Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:54:50.158Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:54:50.701Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:54:51.364Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:54:52.137Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:54:52.882Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:54:52.887Z] Sweep #22 complete. Waiting 180s before next sweep.
-[2026-12-23T13:57:52.901Z] Starting re-verification sweep #23
-[2026-12-23T13:57:53.569Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T13:57:54.026Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T13:57:54.808Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T13:57:55.413Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T13:57:56.386Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T13:57:57.027Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T13:57:57.695Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T13:57:58.408Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T13:57:58.981Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T13:57:58.985Z] Sweep #23 complete. Waiting 180s before next sweep.
-[2026-12-23T14:00:59.020Z] Starting re-verification sweep #24
-[2026-12-23T14:01:03.857Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:01:09.247Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:01:10.501Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:01:11.434Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:01:12.744Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:01:13.614Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:01:14.629Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:01:15.542Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:01:16.206Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:01:16.211Z] Sweep #24 complete. Waiting 180s before next sweep.
-[2026-12-23T14:04:16.226Z] Starting re-verification sweep #25
-[2026-12-23T14:04:17.092Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:04:17.937Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:04:18.757Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:04:19.405Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:04:20.208Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:04:20.689Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:04:21.292Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:04:22.004Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:04:22.490Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:04:22.492Z] Sweep #25 complete. Waiting 180s before next sweep.
-[2026-12-23T14:07:22.501Z] Starting re-verification sweep #26
-[2026-12-23T14:07:23.273Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:07:24.098Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:07:24.989Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:07:25.836Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:07:26.698Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:07:27.239Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:07:27.878Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:07:28.514Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:07:28.995Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:07:28.997Z] Sweep #26 complete. Waiting 180s before next sweep.
-[2026-12-23T14:10:29.003Z] Starting re-verification sweep #27
-[2026-12-23T14:10:29.999Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:10:31.121Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:10:32.239Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:10:33.077Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:10:34.137Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:10:34.718Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:10:35.506Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:10:36.457Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:10:37.073Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:10:37.080Z] Sweep #27 complete. Waiting 180s before next sweep.
-[2026-12-23T14:13:37.085Z] Starting re-verification sweep #28
-[2026-12-23T14:13:38.274Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:13:39.530Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:13:40.785Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:13:41.836Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:13:43.119Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:13:43.782Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:13:44.685Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:13:45.640Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:13:46.249Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:13:46.255Z] Sweep #28 complete. Waiting 180s before next sweep.
-[2026-12-23T14:16:46.259Z] Starting re-verification sweep #29
-[2026-12-23T14:16:47.258Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:16:48.412Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:16:49.620Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:16:50.624Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:16:51.823Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:16:52.752Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:16:53.633Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:16:54.587Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:16:55.226Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:16:55.231Z] Sweep #29 complete. Waiting 180s before next sweep.
-[2026-12-23T14:19:55.232Z] Starting re-verification sweep #30
-[2026-12-23T14:19:56.217Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:19:57.259Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:19:58.424Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:19:59.483Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:20:00.742Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:20:01.358Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:20:02.223Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:20:03.141Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:20:03.777Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:20:03.781Z] Sweep #30 complete. Waiting 180s before next sweep.
-[2026-12-23T14:23:03.791Z] Starting re-verification sweep #31
-[2026-12-23T14:23:04.613Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:23:05.474Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:23:06.281Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:23:06.895Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:23:07.797Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:23:08.270Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:23:08.904Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:23:09.590Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:23:10.030Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:23:10.032Z] Sweep #31 complete. Waiting 180s before next sweep.
-[2026-12-23T14:26:10.046Z] Starting re-verification sweep #32
-[2026-12-23T14:26:11.139Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:26:12.355Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:26:13.513Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:26:14.484Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:26:15.785Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:26:16.509Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:26:17.444Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:26:18.340Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:26:19.034Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:26:19.039Z] Sweep #32 complete. Waiting 180s before next sweep.
-[2026-12-23T14:29:19.040Z] Starting re-verification sweep #33
-[2026-12-23T14:29:20.054Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:29:21.118Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:29:22.159Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:29:23.002Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:29:24.109Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:29:24.745Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:29:25.575Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:29:26.433Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:29:27.128Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:29:27.132Z] Sweep #33 complete. Waiting 180s before next sweep.
-[2026-12-23T14:32:27.138Z] Starting re-verification sweep #34
-[2026-12-23T14:32:27.789Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:32:28.426Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:32:29.090Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:32:29.980Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:32:31.058Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:32:31.748Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:32:32.362Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:32:33.053Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:32:33.530Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:32:33.533Z] Sweep #34 complete. Waiting 180s before next sweep.
-[2026-12-23T14:35:33.547Z] Starting re-verification sweep #35
-[2026-12-23T14:35:34.115Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:35:34.678Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:35:35.586Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:35:36.415Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:35:37.462Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:35:38.012Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:35:38.778Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:35:39.459Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:35:39.979Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:35:39.981Z] Sweep #35 complete. Waiting 180s before next sweep.
-[2026-12-23T14:38:39.995Z] Starting re-verification sweep #36
-[2026-12-23T14:38:40.747Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:38:41.340Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:38:42.075Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:38:42.658Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:38:43.572Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:38:44.234Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:38:45.115Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:38:45.989Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:38:46.564Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:38:46.566Z] Sweep #36 complete. Waiting 180s before next sweep.
-[2026-12-23T14:41:46.578Z] Starting re-verification sweep #37
-[2026-12-23T14:41:47.221Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:41:47.829Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:41:48.581Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:41:49.600Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:41:50.635Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:41:51.080Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:41:51.894Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:41:52.870Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:41:53.593Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:41:53.597Z] Sweep #37 complete. Waiting 180s before next sweep.
-[2026-12-23T14:44:53.607Z] Starting re-verification sweep #38
-[2026-12-23T14:44:54.298Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:44:54.951Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:44:55.995Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:44:56.919Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:44:57.937Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:44:58.421Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:44:59.177Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:44:59.811Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:45:00.373Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:45:00.375Z] Sweep #38 complete. Waiting 180s before next sweep.
-[2026-12-23T14:48:00.381Z] Starting re-verification sweep #39
-[2026-12-23T14:48:01.107Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:48:01.797Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:48:02.707Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:48:03.411Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:48:04.556Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:48:05.075Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:48:05.795Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:48:06.631Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:48:07.261Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:48:07.263Z] Sweep #39 complete. Waiting 180s before next sweep.
-[2026-12-23T14:51:07.277Z] Starting re-verification sweep #40
-[2026-12-23T14:51:07.906Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:51:08.428Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:51:09.017Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:51:09.709Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:51:10.904Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:51:11.385Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:51:11.929Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:51:12.616Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:51:13.225Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:51:13.230Z] Sweep #40 complete. Waiting 180s before next sweep.
-[2026-12-23T14:54:13.237Z] Starting re-verification sweep #41
-[2026-12-23T14:54:13.637Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:54:14.028Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:54:14.387Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:54:14.935Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:54:15.991Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:54:16.453Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:54:16.959Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:54:17.613Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:54:18.148Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:54:18.151Z] Sweep #41 complete. Waiting 180s before next sweep.
-[2026-12-23T14:57:18.163Z] Starting re-verification sweep #42
-[2026-12-23T14:57:19.142Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T14:57:19.946Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T14:57:21.413Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T14:57:22.438Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T14:57:23.914Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T14:57:24.705Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T14:57:25.762Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T14:57:26.798Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T14:57:27.666Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T14:57:27.670Z] Sweep #42 complete. Waiting 180s before next sweep.
-[2026-12-23T15:00:27.672Z] Starting re-verification sweep #43
-[2026-12-23T15:00:28.438Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:00:29.220Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:00:30.162Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:00:31.290Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:00:32.759Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:00:33.468Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:00:34.521Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:00:35.650Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:00:36.393Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:00:36.397Z] Sweep #43 complete. Waiting 180s before next sweep.
-[2026-12-23T15:03:36.404Z] Starting re-verification sweep #44
-[2026-12-23T15:03:37.416Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:03:38.310Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:03:39.477Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:03:40.711Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:03:42.016Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:03:42.752Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:03:43.964Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:03:45.026Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:03:45.760Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:03:45.763Z] Sweep #44 complete. Waiting 180s before next sweep.
-[2026-12-23T15:06:45.767Z] Starting re-verification sweep #45
-[2026-12-23T15:06:48.909Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:06:52.487Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:06:54.318Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:06:55.949Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:07:02.982Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:07:05.001Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:07:10.206Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:07:15.934Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:07:19.949Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:07:19.953Z] Sweep #45 complete. Waiting 180s before next sweep.
-[2026-12-23T15:10:19.969Z] Starting re-verification sweep #46
-[2026-12-23T15:10:21.353Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:10:22.644Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:10:23.871Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:10:24.877Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:10:26.507Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:10:27.416Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:10:28.674Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:10:29.637Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:10:30.210Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:10:30.213Z] Sweep #46 complete. Waiting 180s before next sweep.
-[2026-12-23T15:13:30.221Z] Starting re-verification sweep #47
-[2026-12-23T15:13:31.060Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:13:31.693Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:13:32.379Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:13:33.228Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:13:34.234Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:13:34.908Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:13:35.716Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:13:36.629Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:13:37.132Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:13:37.136Z] Sweep #47 complete. Waiting 180s before next sweep.
-[2026-12-23T15:16:37.148Z] Starting re-verification sweep #48
-[2026-12-23T15:16:39.143Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:16:40.312Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:16:41.552Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:16:42.589Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:16:44.050Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:16:44.894Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:16:45.963Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:16:47.046Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:16:47.707Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:16:47.709Z] Sweep #48 complete. Waiting 180s before next sweep.
-[2026-12-23T15:19:47.720Z] Starting re-verification sweep #49
-[2026-12-23T15:19:48.292Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:19:48.821Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:19:49.878Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:19:50.725Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:19:51.978Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:19:52.667Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:19:53.462Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:19:54.292Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:19:54.916Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:19:54.922Z] Sweep #49 complete. Waiting 180s before next sweep.
-[2026-12-23T15:22:54.933Z] Starting re-verification sweep #50
-[2026-12-23T15:22:55.484Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:22:56.110Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:22:56.783Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:22:57.584Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:22:58.625Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:22:59.244Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:23:00.113Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:23:01.040Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:23:01.531Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:23:01.533Z] Sweep #50 complete. Waiting 180s before next sweep.
-[2026-12-23T15:26:01.544Z] Starting re-verification sweep #51
-[2026-12-23T15:26:02.292Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:26:02.949Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:26:03.728Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:26:04.626Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:26:05.750Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:26:06.402Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:26:07.230Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:26:08.055Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:26:08.648Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:26:08.650Z] Sweep #51 complete. Waiting 180s before next sweep.
-[2026-12-23T15:29:08.652Z] Starting re-verification sweep #52
-[2026-12-23T15:29:09.381Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:29:10.245Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:29:11.371Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:29:12.322Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:29:13.530Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:29:14.210Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:29:15.083Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:29:15.954Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:29:16.627Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:29:16.632Z] Sweep #52 complete. Waiting 180s before next sweep.
-[2026-12-23T15:32:16.644Z] Starting re-verification sweep #53
-[2026-12-23T15:32:17.439Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:32:18.221Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:32:18.692Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:32:19.535Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:32:20.670Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:32:21.236Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:32:21.956Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:32:22.663Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:32:23.224Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:32:23.227Z] Sweep #53 complete. Waiting 180s before next sweep.
-[2026-12-23T15:35:23.244Z] Starting re-verification sweep #54
-[2026-12-23T15:35:23.978Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:35:24.768Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:35:25.560Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:35:26.525Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:35:27.551Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:35:28.080Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:35:28.750Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:35:29.670Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:35:30.267Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:35:30.270Z] Sweep #54 complete. Waiting 180s before next sweep.
-[2026-12-23T15:38:30.283Z] Starting re-verification sweep #55
-[2026-12-23T15:38:30.929Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:38:31.570Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:38:32.060Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:38:32.444Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:38:33.270Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:38:33.761Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:38:34.495Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:38:35.393Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:38:36.028Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:38:36.031Z] Sweep #55 complete. Waiting 180s before next sweep.
-[2026-12-23T15:41:36.042Z] Starting re-verification sweep #56
-[2026-12-23T15:41:36.782Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:41:37.560Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:41:38.541Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:41:39.240Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:41:40.151Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:41:40.864Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:41:41.568Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:41:42.410Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:41:43.046Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:41:43.051Z] Sweep #56 complete. Waiting 180s before next sweep.
-[2026-12-23T15:44:43.058Z] Starting re-verification sweep #57
-[2026-12-23T15:44:43.763Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:44:44.392Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:44:45.421Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:44:46.187Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:44:47.211Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:44:47.650Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:44:48.298Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:44:49.117Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:44:49.782Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:44:49.783Z] Sweep #57 complete. Waiting 180s before next sweep.
-[2026-12-23T15:47:49.789Z] Starting re-verification sweep #58
-[2026-12-23T15:47:50.588Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:47:51.218Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:47:52.105Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:47:52.970Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:47:54.175Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:47:54.849Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:47:55.736Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:47:56.560Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:47:57.236Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:47:57.240Z] Sweep #58 complete. Waiting 180s before next sweep.
-[2026-12-23T15:50:57.244Z] Starting re-verification sweep #59
-[2026-12-23T15:50:57.983Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:50:58.667Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:50:59.592Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:51:00.329Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:51:01.405Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:51:01.932Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:51:02.799Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:51:03.586Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:51:04.185Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:51:04.188Z] Sweep #59 complete. Waiting 180s before next sweep.
-[2026-12-23T15:54:04.193Z] Starting re-verification sweep #60
-[2026-12-23T15:54:04.989Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:54:05.766Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:54:06.890Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:54:07.898Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:54:09.096Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:54:09.791Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:54:10.659Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:54:11.551Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:54:12.201Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:54:12.202Z] Sweep #60 complete. Waiting 180s before next sweep.
-[2026-12-23T15:57:12.205Z] Starting re-verification sweep #61
-[2026-12-23T15:57:12.967Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T15:57:13.697Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T15:57:14.491Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T15:57:15.411Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T15:57:16.496Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T15:57:17.046Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T15:57:17.883Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T15:57:18.674Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T15:57:19.017Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T15:57:19.024Z] Sweep #61 complete. Waiting 180s before next sweep.
-[2026-12-23T16:00:19.028Z] Starting re-verification sweep #62
-[2026-12-23T16:00:19.726Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:00:20.411Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:00:21.294Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:00:21.956Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:00:23.060Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:00:23.637Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:00:24.533Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:00:25.467Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:00:26.130Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:00:26.132Z] Sweep #62 complete. Waiting 180s before next sweep.
-[2026-12-23T16:03:26.142Z] Starting re-verification sweep #63
-[2026-12-23T16:03:26.770Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:03:27.584Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:03:28.532Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:03:29.387Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:03:30.178Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:03:30.644Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:03:31.553Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:03:32.515Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:03:32.995Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:03:32.997Z] Sweep #63 complete. Waiting 180s before next sweep.
-[2026-12-23T16:06:33.006Z] Starting re-verification sweep #64
-[2026-12-23T16:06:33.780Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:06:34.495Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:06:35.525Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:06:36.286Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:06:37.253Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:06:37.766Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:06:38.367Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:06:39.035Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:06:39.665Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:06:39.667Z] Sweep #64 complete. Waiting 180s before next sweep.
-[2026-12-23T16:09:39.668Z] Starting re-verification sweep #65
-[2026-12-23T16:09:40.496Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:09:41.113Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:09:42.138Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:09:42.969Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:09:44.127Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:09:44.800Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:09:45.631Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:09:46.482Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:09:47.155Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:09:47.160Z] Sweep #65 complete. Waiting 180s before next sweep.
-[2026-12-23T16:12:47.174Z] Starting re-verification sweep #66
-[2026-12-23T16:12:47.975Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:12:48.638Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:12:49.555Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:12:50.296Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:12:51.396Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:12:51.878Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:12:52.645Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:12:53.546Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:12:54.196Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:12:54.200Z] Sweep #66 complete. Waiting 180s before next sweep.
-[2026-12-23T16:15:54.216Z] Starting re-verification sweep #67
-[2026-12-23T16:15:55.014Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:15:55.712Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:15:56.741Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:15:57.658Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:15:58.719Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:15:59.304Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:15:59.882Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:16:00.779Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:16:01.364Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:16:01.367Z] Sweep #67 complete. Waiting 180s before next sweep.
-[2026-12-23T16:19:01.374Z] Starting re-verification sweep #68
-[2026-12-23T16:19:01.970Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:19:02.506Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:19:03.039Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:19:03.897Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:19:04.897Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:19:05.468Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:19:06.235Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:19:07.129Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:19:07.701Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:19:07.704Z] Sweep #68 complete. Waiting 180s before next sweep.
-[2026-12-23T16:22:07.716Z] Starting re-verification sweep #69
-[2026-12-23T16:22:08.429Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:22:09.181Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:22:09.917Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:22:10.797Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:22:11.782Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:22:12.389Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:22:13.295Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:22:14.074Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:22:14.592Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:22:14.595Z] Sweep #69 complete. Waiting 180s before next sweep.
-[2026-12-23T16:25:14.604Z] Starting re-verification sweep #70
-[2026-12-23T16:25:15.332Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:25:16.015Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:25:16.805Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:25:17.603Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:25:18.604Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:25:19.163Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:25:20.043Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:25:20.990Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:25:21.603Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:25:21.606Z] Sweep #70 complete. Waiting 180s before next sweep.
-[2026-12-23T16:28:21.614Z] Starting re-verification sweep #71
-[2026-12-23T16:28:22.235Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:28:22.879Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:28:23.424Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:28:24.172Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:28:25.186Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:28:25.816Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:28:26.678Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:28:27.585Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:28:28.186Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:28:28.189Z] Sweep #71 complete. Waiting 180s before next sweep.
-[2026-12-23T16:31:28.193Z] Starting re-verification sweep #72
-[2026-12-23T16:31:28.884Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:31:29.733Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:31:30.712Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:31:31.638Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:31:32.633Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:31:33.329Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:31:34.206Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:31:35.141Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:31:35.872Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:31:35.875Z] Sweep #72 complete. Waiting 180s before next sweep.
-[2026-12-23T16:34:35.890Z] Starting re-verification sweep #73
-[2026-12-23T16:34:36.741Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:34:37.467Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:34:38.340Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:34:39.125Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:34:40.334Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:34:40.914Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:34:41.653Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:34:42.339Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:34:42.856Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:34:42.858Z] Sweep #73 complete. Waiting 180s before next sweep.
-[2026-12-23T16:37:42.859Z] Starting re-verification sweep #74
-[2026-12-23T16:37:43.586Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:37:44.261Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:37:44.866Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:37:45.687Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:37:46.806Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:37:47.369Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:37:47.869Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:37:48.710Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:37:49.283Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:37:49.287Z] Sweep #74 complete. Waiting 180s before next sweep.
-[2026-12-23T16:40:49.290Z] Starting re-verification sweep #75
-[2026-12-23T16:40:50.073Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:40:50.752Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:40:51.829Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:40:52.739Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:40:53.907Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:40:54.449Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:40:55.190Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:40:55.950Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:40:56.418Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:40:56.419Z] Sweep #75 complete. Waiting 180s before next sweep.
-[2026-12-23T16:43:56.421Z] Starting re-verification sweep #76
-[2026-12-23T16:43:57.177Z] Sweep re-verification for counter: kill rate 100.0%
-[2026-12-23T16:43:57.912Z] Sweep re-verification for shift_register: kill rate 100.0%
-[2026-12-23T16:43:58.739Z] Sweep re-verification for alu: kill rate 100.0%
-[2026-12-23T16:43:59.454Z] Sweep re-verification for edge_detector: kill rate 100.0%
-[2026-12-23T16:44:00.487Z] Sweep re-verification for parity_checker: kill rate 75.0%
-[2026-12-23T16:44:01.136Z] Sweep re-verification for mux: kill rate 50.0%
-[2026-12-23T16:44:01.883Z] Sweep re-verification for decoder: kill rate 66.7%
-[2026-12-23T16:44:02.644Z] Sweep re-verification for pwm_timer: kill rate 100.0%
-[2026-12-23T16:44:03.122Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
-[2026-12-23T16:44:03.126Z] Sweep #76 complete. Waiting 84s before next sweep.
-[2026-12-23T16:45:26.974Z] Night shift finished successfully. Total runtime: 14400.0s
+[2026-12-23T19:03:00.589Z] Module seq_detector_fsm PASSED verification. Kill rate: 50.0%
+[2026-12-23T19:03:00.593Z] Starting re-verification sweep #1
+[2026-12-23T19:03:01.337Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:03:02.060Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:03:03.977Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:03:05.452Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:03:07.540Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:03:08.956Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:03:10.962Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:03:12.532Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:03:13.718Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:03:13.723Z] Sweep #1 complete. Waiting 180s before next sweep.
+[2026-12-23T19:06:13.730Z] Starting re-verification sweep #2
+[2026-12-23T19:06:14.562Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:06:15.112Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:06:15.842Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:06:16.566Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:06:17.797Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:06:18.416Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:06:19.012Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:06:19.575Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:06:20.048Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:06:20.051Z] Sweep #2 complete. Waiting 180s before next sweep.
+[2026-12-23T19:09:20.061Z] Starting re-verification sweep #3
+[2026-12-23T19:09:20.802Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:09:21.532Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:09:22.114Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:09:22.748Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:09:23.440Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:09:23.994Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:09:24.780Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:09:25.441Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:09:25.857Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:09:25.859Z] Sweep #3 complete. Waiting 180s before next sweep.
+[2026-12-23T19:12:25.862Z] Starting re-verification sweep #4
+[2026-12-23T19:12:26.374Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:12:26.887Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:12:27.822Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:12:28.771Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:12:29.551Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:12:30.070Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:12:30.640Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:12:31.273Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:12:31.774Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:12:31.776Z] Sweep #4 complete. Waiting 180s before next sweep.
+[2026-12-23T19:15:31.790Z] Starting re-verification sweep #5
+[2026-12-23T19:15:32.386Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:15:33.094Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:15:34.098Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:15:34.828Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:15:35.636Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:15:36.295Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:15:36.983Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:15:37.696Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:15:38.076Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:15:38.079Z] Sweep #5 complete. Waiting 180s before next sweep.
+[2026-12-23T19:18:38.084Z] Starting re-verification sweep #6
+[2026-12-23T19:18:38.808Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:18:39.495Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:18:40.285Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:18:41.077Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:18:42.175Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:18:42.795Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:18:43.392Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:18:44.271Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:18:44.886Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:18:44.891Z] Sweep #6 complete. Waiting 180s before next sweep.
+[2026-12-23T19:21:44.898Z] Starting re-verification sweep #7
+[2026-12-23T19:21:45.454Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:21:45.913Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:21:46.471Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:21:47.196Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:21:48.253Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:21:48.837Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:21:49.515Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:21:50.287Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:21:50.885Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:21:50.888Z] Sweep #7 complete. Waiting 180s before next sweep.
+[2026-12-23T19:24:50.904Z] Starting re-verification sweep #8
+[2026-12-23T19:24:51.548Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:24:51.962Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:24:52.430Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:24:52.818Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:24:53.634Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:24:54.137Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:24:54.844Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:24:55.442Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:24:56.071Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:24:56.075Z] Sweep #8 complete. Waiting 180s before next sweep.
+[2026-12-23T19:27:56.082Z] Starting re-verification sweep #9
+[2026-12-23T19:27:56.755Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:27:57.388Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:27:58.175Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:27:59.047Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:28:00.216Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:28:00.904Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:28:01.741Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:28:02.634Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:28:03.240Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:28:03.243Z] Sweep #9 complete. Waiting 180s before next sweep.
+[2026-12-23T19:31:03.251Z] Starting re-verification sweep #10
+[2026-12-23T19:31:03.839Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:31:04.353Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:31:05.220Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:31:06.126Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:31:07.242Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:31:07.909Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:31:08.754Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:31:09.548Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:31:10.023Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:31:10.026Z] Sweep #10 complete. Waiting 180s before next sweep.
+[2026-12-23T19:34:10.040Z] Starting re-verification sweep #11
+[2026-12-23T19:34:10.533Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:34:11.016Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:34:11.463Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:34:11.970Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:34:12.640Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:34:13.178Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:34:13.761Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:34:14.559Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:34:15.056Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:34:15.059Z] Sweep #11 complete. Waiting 180s before next sweep.
+[2026-12-23T19:37:15.062Z] Starting re-verification sweep #12
+[2026-12-23T19:37:15.816Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:37:16.512Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:37:16.962Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:37:17.665Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:37:18.780Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:37:19.467Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:37:20.314Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:37:21.142Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:37:21.703Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:37:21.707Z] Sweep #12 complete. Waiting 180s before next sweep.
+[2026-12-23T19:40:21.709Z] Starting re-verification sweep #13
+[2026-12-23T19:40:22.552Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:40:23.095Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:40:23.833Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:40:24.580Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:40:25.580Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:40:26.196Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:40:26.903Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:40:27.648Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:40:28.086Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:40:28.090Z] Sweep #13 complete. Waiting 180s before next sweep.
+[2026-12-23T19:43:28.095Z] Starting re-verification sweep #14
+[2026-12-23T19:43:28.877Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:43:29.655Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:43:30.611Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:43:31.457Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:43:32.452Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:43:33.034Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:43:33.597Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:43:34.355Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:43:34.840Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:43:34.844Z] Sweep #14 complete. Waiting 180s before next sweep.
+[2026-12-23T19:46:34.855Z] Starting re-verification sweep #15
+[2026-12-23T19:46:35.614Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:46:36.303Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:46:37.174Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:46:37.954Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:46:38.997Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:46:39.324Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:46:40.039Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:46:40.960Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:46:41.606Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:46:41.611Z] Sweep #15 complete. Waiting 180s before next sweep.
+[2026-12-23T19:49:41.623Z] Starting re-verification sweep #16
+[2026-12-23T19:49:42.278Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:49:42.972Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:49:44.067Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:49:45.019Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:49:46.072Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:49:46.550Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:49:47.099Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:49:47.768Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:49:48.142Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:49:48.145Z] Sweep #16 complete. Waiting 180s before next sweep.
+[2026-12-23T19:52:48.157Z] Starting re-verification sweep #17
+[2026-12-23T19:52:48.681Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:52:49.213Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:52:49.733Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:52:50.169Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:52:50.924Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:52:51.577Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:52:52.455Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:52:53.322Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:52:53.963Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:52:53.966Z] Sweep #17 complete. Waiting 180s before next sweep.
+[2026-12-23T19:55:53.977Z] Starting re-verification sweep #18
+[2026-12-23T19:55:54.775Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:55:55.541Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:55:56.676Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:55:57.512Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:55:58.488Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:55:59.028Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:55:59.735Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:56:00.491Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:56:00.945Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:56:00.948Z] Sweep #18 complete. Waiting 180s before next sweep.
+[2026-12-23T19:59:00.965Z] Starting re-verification sweep #19
+[2026-12-23T19:59:01.535Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T19:59:01.990Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T19:59:02.564Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T19:59:03.024Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T19:59:03.754Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T19:59:04.237Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T19:59:04.853Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T19:59:05.535Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T19:59:05.986Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T19:59:05.988Z] Sweep #19 complete. Waiting 180s before next sweep.
+[2026-12-23T20:02:05.993Z] Starting re-verification sweep #20
+[2026-12-23T20:02:06.768Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:02:07.475Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:02:08.245Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:02:08.933Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:02:09.760Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:02:10.317Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:02:11.146Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:02:11.774Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:02:12.167Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:02:12.170Z] Sweep #20 complete. Waiting 180s before next sweep.
+[2026-12-23T20:05:12.181Z] Starting re-verification sweep #21
+[2026-12-23T20:05:12.826Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:05:13.575Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:05:14.368Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:05:15.030Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:05:15.902Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:05:16.557Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:05:17.410Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:05:18.264Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:05:18.711Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:05:18.714Z] Sweep #21 complete. Waiting 180s before next sweep.
+[2026-12-23T20:08:18.731Z] Starting re-verification sweep #22
+[2026-12-23T20:08:19.510Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:08:20.203Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:08:20.960Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:08:21.880Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:08:22.767Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:08:23.245Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:08:23.802Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:08:24.538Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:08:25.006Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:08:25.008Z] Sweep #22 complete. Waiting 180s before next sweep.
+[2026-12-23T20:11:25.024Z] Starting re-verification sweep #23
+[2026-12-23T20:11:25.568Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:11:26.055Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:11:26.799Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:11:27.596Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:11:28.725Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:11:29.381Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:11:30.181Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:11:31.039Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:11:31.524Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:11:31.526Z] Sweep #23 complete. Waiting 180s before next sweep.
+[2026-12-23T20:14:31.532Z] Starting re-verification sweep #24
+[2026-12-23T20:14:32.238Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:14:32.864Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:14:33.302Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:14:33.782Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:14:34.717Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:14:35.355Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:14:36.073Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:14:36.909Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:14:37.559Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:14:37.562Z] Sweep #24 complete. Waiting 180s before next sweep.
+[2026-12-23T20:17:37.574Z] Starting re-verification sweep #25
+[2026-12-23T20:17:38.309Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:17:39.055Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:17:40.036Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:17:40.716Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:17:41.813Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:17:42.545Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:17:43.317Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:17:44.155Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:17:44.759Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:17:44.764Z] Sweep #25 complete. Waiting 180s before next sweep.
+[2026-12-23T20:20:44.771Z] Starting re-verification sweep #26
+[2026-12-23T20:20:45.482Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:20:46.078Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:20:46.955Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:20:47.859Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:20:48.873Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:20:49.403Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:20:50.113Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:20:50.870Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:20:51.275Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:20:51.278Z] Sweep #26 complete. Waiting 180s before next sweep.
+[2026-12-23T20:23:51.293Z] Starting re-verification sweep #27
+[2026-12-23T20:23:52.100Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:23:52.740Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:23:53.516Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:23:54.384Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:23:55.548Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:23:56.241Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:23:57.061Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:23:57.914Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:23:58.459Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:23:58.462Z] Sweep #27 complete. Waiting 180s before next sweep.
+[2026-12-23T20:26:58.470Z] Starting re-verification sweep #28
+[2026-12-23T20:26:59.428Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:27:00.294Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:27:01.424Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:27:02.674Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:27:04.005Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:27:04.767Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:27:05.652Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:27:06.738Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:27:07.399Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:27:07.401Z] Sweep #28 complete. Waiting 180s before next sweep.
+[2026-12-23T20:30:07.417Z] Starting re-verification sweep #29
+[2026-12-23T20:30:08.263Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:30:08.958Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:30:09.548Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:30:10.198Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:30:11.271Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:30:11.902Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:30:12.885Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:30:13.564Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:30:14.078Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:30:14.080Z] Sweep #29 complete. Waiting 180s before next sweep.
+[2026-12-23T20:33:14.096Z] Starting re-verification sweep #30
+[2026-12-23T20:33:14.803Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:33:15.522Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:33:16.264Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:33:16.913Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:33:17.692Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:33:18.169Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:33:18.788Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:33:19.448Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:33:19.889Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:33:19.892Z] Sweep #30 complete. Waiting 180s before next sweep.
+[2026-12-23T20:36:19.906Z] Starting re-verification sweep #31
+[2026-12-23T20:36:20.749Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:36:21.513Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:36:22.561Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:36:23.306Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:36:24.449Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:36:25.103Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:36:26.052Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:36:27.001Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:36:27.499Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:36:27.502Z] Sweep #31 complete. Waiting 180s before next sweep.
+[2026-12-23T20:39:27.509Z] Starting re-verification sweep #32
+[2026-12-23T20:39:28.311Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:39:28.916Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:39:29.491Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:39:30.246Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:39:31.240Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:39:31.810Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:39:32.539Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:39:33.380Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:39:33.903Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:39:33.905Z] Sweep #32 complete. Waiting 180s before next sweep.
+[2026-12-23T20:42:33.913Z] Starting re-verification sweep #33
+[2026-12-23T20:42:34.644Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:42:35.367Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:42:36.516Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:42:37.435Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:42:38.440Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:42:38.805Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:42:39.539Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:42:40.285Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:42:40.777Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:42:40.779Z] Sweep #33 complete. Waiting 180s before next sweep.
+[2026-12-23T20:45:40.788Z] Starting re-verification sweep #34
+[2026-12-23T20:45:41.387Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:45:42.088Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:45:42.975Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:45:43.525Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:45:44.245Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:45:44.751Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:45:45.326Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:45:45.942Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:45:46.496Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:45:46.510Z] Sweep #34 complete. Waiting 180s before next sweep.
+[2026-12-23T20:48:46.523Z] Starting re-verification sweep #35
+[2026-12-23T20:48:47.082Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:48:47.584Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:48:48.284Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:48:49.192Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:48:50.152Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:48:50.844Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:48:51.490Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:48:52.369Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:48:52.999Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:48:53.002Z] Sweep #35 complete. Waiting 180s before next sweep.
+[2026-12-23T20:51:53.007Z] Starting re-verification sweep #36
+[2026-12-23T20:51:53.740Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:51:54.304Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:51:55.056Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:51:55.676Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:51:56.542Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:51:57.008Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:51:57.732Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:51:58.473Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:51:58.839Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:51:58.842Z] Sweep #36 complete. Waiting 180s before next sweep.
+[2026-12-23T20:54:58.856Z] Starting re-verification sweep #37
+[2026-12-23T20:54:59.607Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:55:00.112Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:55:00.555Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:55:00.959Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:55:01.954Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:55:02.365Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:55:03.007Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:55:03.533Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:55:03.957Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:55:03.960Z] Sweep #37 complete. Waiting 180s before next sweep.
+[2026-12-23T20:58:03.973Z] Starting re-verification sweep #38
+[2026-12-23T20:58:04.679Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T20:58:05.413Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T20:58:06.474Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T20:58:07.137Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T20:58:08.117Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T20:58:08.804Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T20:58:09.529Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T20:58:10.229Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T20:58:10.760Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T20:58:10.764Z] Sweep #38 complete. Waiting 180s before next sweep.
+[2026-12-23T21:01:10.781Z] Starting re-verification sweep #39
+[2026-12-23T21:01:11.523Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:01:12.201Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:01:13.065Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:01:13.659Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:01:14.603Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:01:15.279Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:01:15.970Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:01:16.693Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:01:17.120Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:01:17.123Z] Sweep #39 complete. Waiting 180s before next sweep.
+[2026-12-23T21:04:17.129Z] Starting re-verification sweep #40
+[2026-12-23T21:04:17.857Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:04:18.346Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:04:19.107Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:04:19.701Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:04:20.555Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:04:21.028Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:04:21.651Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:04:22.338Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:04:22.832Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:04:22.834Z] Sweep #40 complete. Waiting 180s before next sweep.
+[2026-12-23T21:07:22.839Z] Starting re-verification sweep #41
+[2026-12-23T21:07:23.627Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:07:24.152Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:07:24.702Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:07:25.167Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:07:26.028Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:07:26.476Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:07:27.020Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:07:27.734Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:07:28.346Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:07:28.350Z] Sweep #41 complete. Waiting 180s before next sweep.
+[2026-12-23T21:10:28.367Z] Starting re-verification sweep #42
+[2026-12-23T21:10:29.073Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:10:29.864Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:10:30.599Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:10:31.223Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:10:32.099Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:10:32.578Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:10:33.363Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:10:34.071Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:10:34.534Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:10:34.537Z] Sweep #42 complete. Waiting 180s before next sweep.
+[2026-12-23T21:13:34.552Z] Starting re-verification sweep #43
+[2026-12-23T21:13:35.321Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:13:35.911Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:13:36.827Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:13:37.740Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:13:38.904Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:13:39.468Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:13:40.193Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:13:41.039Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:13:41.658Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:13:41.661Z] Sweep #43 complete. Waiting 180s before next sweep.
+[2026-12-23T21:16:41.674Z] Starting re-verification sweep #44
+[2026-12-23T21:16:42.419Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:16:43.100Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:16:44.053Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:16:44.659Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:16:45.588Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:16:46.159Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:16:46.927Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:16:47.863Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:16:48.524Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:16:48.528Z] Sweep #44 complete. Waiting 180s before next sweep.
+[2026-12-23T21:19:48.532Z] Starting re-verification sweep #45
+[2026-12-23T21:19:49.252Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:19:49.927Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:19:50.905Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:19:51.759Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:19:52.488Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:19:52.935Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:19:53.887Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:19:54.569Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:19:54.989Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:19:54.993Z] Sweep #45 complete. Waiting 180s before next sweep.
+[2026-12-23T21:22:55.009Z] Starting re-verification sweep #46
+[2026-12-23T21:22:55.725Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:22:56.407Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:22:57.216Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:22:57.991Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:22:58.782Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:22:59.303Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:23:00.002Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:23:00.757Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:23:01.042Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:23:01.044Z] Sweep #46 complete. Waiting 180s before next sweep.
+[2026-12-23T21:26:01.056Z] Starting re-verification sweep #47
+[2026-12-23T21:26:01.760Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:26:02.456Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:26:03.257Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:26:04.030Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:26:04.889Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:26:05.306Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:26:06.020Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:26:06.812Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:26:07.447Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:26:07.451Z] Sweep #47 complete. Waiting 180s before next sweep.
+[2026-12-23T21:29:07.469Z] Starting re-verification sweep #48
+[2026-12-23T21:29:08.205Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:29:08.768Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:29:09.298Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:29:09.944Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:29:10.866Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:29:11.345Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:29:11.888Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:29:12.538Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:29:13.155Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:29:13.159Z] Sweep #48 complete. Waiting 180s before next sweep.
+[2026-12-23T21:32:13.163Z] Starting re-verification sweep #49
+[2026-12-23T21:32:13.922Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:32:14.558Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:32:15.293Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:32:16.128Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:32:17.212Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:32:17.752Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:32:18.530Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:32:19.200Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:32:19.781Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:32:19.784Z] Sweep #49 complete. Waiting 180s before next sweep.
+[2026-12-23T21:35:19.788Z] Starting re-verification sweep #50
+[2026-12-23T21:35:20.476Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:35:21.127Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:35:22.205Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:35:22.966Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:35:23.851Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:35:24.383Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:35:25.233Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:35:25.989Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:35:26.476Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:35:26.479Z] Sweep #50 complete. Waiting 180s before next sweep.
+[2026-12-23T21:38:26.482Z] Starting re-verification sweep #51
+[2026-12-23T21:38:27.274Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:38:27.882Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:38:28.606Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:38:29.448Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:38:30.393Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:38:30.771Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:38:31.330Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:38:32.053Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:38:32.520Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:38:32.523Z] Sweep #51 complete. Waiting 180s before next sweep.
+[2026-12-23T21:41:32.534Z] Starting re-verification sweep #52
+[2026-12-23T21:41:33.235Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:41:33.911Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:41:34.850Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:41:35.577Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:41:36.460Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:41:36.835Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:41:37.500Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:41:38.339Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:41:38.763Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:41:38.765Z] Sweep #52 complete. Waiting 180s before next sweep.
+[2026-12-23T21:44:38.778Z] Starting re-verification sweep #53
+[2026-12-23T21:44:39.447Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:44:40.156Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:44:40.690Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:44:41.245Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:44:42.059Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:44:42.409Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:44:42.950Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:44:43.749Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:44:44.120Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:44:44.122Z] Sweep #53 complete. Waiting 180s before next sweep.
+[2026-12-23T21:47:44.137Z] Starting re-verification sweep #54
+[2026-12-23T21:47:44.750Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:47:45.252Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:47:45.717Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:47:46.063Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:47:47.021Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:47:47.677Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:47:48.558Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:47:49.276Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:47:49.754Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:47:49.757Z] Sweep #54 complete. Waiting 180s before next sweep.
+[2026-12-23T21:50:49.760Z] Starting re-verification sweep #55
+[2026-12-23T21:50:50.301Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:50:50.899Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:50:51.800Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:50:52.609Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:50:53.743Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:50:54.228Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:50:54.936Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:50:55.617Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:50:56.207Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:50:56.211Z] Sweep #55 complete. Waiting 180s before next sweep.
+[2026-12-23T21:53:56.221Z] Starting re-verification sweep #56
+[2026-12-23T21:53:56.811Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:53:57.340Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:53:58.134Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:53:58.981Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:54:00.007Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:54:00.491Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:54:01.129Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:54:01.923Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:54:02.414Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:54:02.417Z] Sweep #56 complete. Waiting 180s before next sweep.
+[2026-12-23T21:57:02.422Z] Starting re-verification sweep #57
+[2026-12-23T21:57:03.179Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T21:57:03.897Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T21:57:04.703Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T21:57:05.176Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T21:57:06.070Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T21:57:06.681Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T21:57:07.447Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T21:57:08.152Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T21:57:08.849Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T21:57:08.852Z] Sweep #57 complete. Waiting 180s before next sweep.
+[2026-12-23T22:00:08.855Z] Starting re-verification sweep #58
+[2026-12-23T22:00:09.577Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:00:10.247Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:00:10.788Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:00:11.309Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:00:12.217Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:00:12.646Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:00:13.483Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:00:14.151Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:00:14.576Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:00:14.579Z] Sweep #58 complete. Waiting 180s before next sweep.
+[2026-12-23T22:03:14.594Z] Starting re-verification sweep #59
+[2026-12-23T22:03:15.235Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:03:16.019Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:03:17.168Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:03:17.932Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:03:18.947Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:03:19.606Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:03:20.446Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:03:21.128Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:03:21.530Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:03:21.534Z] Sweep #59 complete. Waiting 180s before next sweep.
+[2026-12-23T22:06:21.538Z] Starting re-verification sweep #60
+[2026-12-23T22:06:22.353Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:06:23.074Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:06:24.158Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:06:25.013Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:06:25.834Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:06:26.501Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:06:27.431Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:06:28.391Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:06:29.060Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:06:29.063Z] Sweep #60 complete. Waiting 180s before next sweep.
+[2026-12-23T22:09:29.068Z] Starting re-verification sweep #61
+[2026-12-23T22:09:29.639Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:09:30.320Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:09:31.024Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:09:31.667Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:09:32.532Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:09:33.079Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:09:33.848Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:09:34.742Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:09:35.315Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:09:35.316Z] Sweep #61 complete. Waiting 180s before next sweep.
+[2026-12-23T22:12:35.331Z] Starting re-verification sweep #62
+[2026-12-23T22:12:35.881Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:12:36.357Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:12:36.806Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:12:37.237Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:12:38.231Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:12:38.833Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:12:39.571Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:12:40.289Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:12:40.882Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:12:40.886Z] Sweep #62 complete. Waiting 180s before next sweep.
+[2026-12-23T22:15:40.890Z] Starting re-verification sweep #63
+[2026-12-23T22:15:41.690Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:15:42.172Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:15:43.007Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:15:44.013Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:15:44.844Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:15:45.505Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:15:46.439Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:15:47.349Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:15:47.999Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:15:48.001Z] Sweep #63 complete. Waiting 180s before next sweep.
+[2026-12-23T22:18:48.010Z] Starting re-verification sweep #64
+[2026-12-23T22:18:48.504Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:18:49.063Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:18:49.646Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:18:50.270Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:18:51.241Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:18:51.764Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:18:52.356Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:18:52.993Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:18:53.455Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:18:53.458Z] Sweep #64 complete. Waiting 180s before next sweep.
+[2026-12-23T22:21:53.464Z] Starting re-verification sweep #65
+[2026-12-23T22:21:54.199Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:21:54.808Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:21:55.555Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:21:56.461Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:21:57.595Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:21:58.277Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:21:58.973Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:21:59.637Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:22:00.243Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:22:00.249Z] Sweep #65 complete. Waiting 180s before next sweep.
+[2026-12-23T22:25:00.260Z] Starting re-verification sweep #66
+[2026-12-23T22:25:00.886Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:25:01.422Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:25:01.931Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:25:02.636Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:25:03.713Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:25:04.403Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:25:05.296Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:25:06.195Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:25:06.849Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:25:06.854Z] Sweep #66 complete. Waiting 180s before next sweep.
+[2026-12-23T22:28:06.858Z] Starting re-verification sweep #67
+[2026-12-23T22:28:07.763Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:28:08.588Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:28:09.564Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:28:10.401Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:28:11.220Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:28:11.751Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:28:12.334Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:28:13.115Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:28:13.632Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:28:13.635Z] Sweep #67 complete. Waiting 180s before next sweep.
+[2026-12-23T22:31:13.650Z] Starting re-verification sweep #68
+[2026-12-23T22:31:14.358Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:31:14.982Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:31:15.631Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:31:16.527Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:31:17.524Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:31:18.099Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:31:18.870Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:31:19.759Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:31:20.278Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:31:20.281Z] Sweep #68 complete. Waiting 180s before next sweep.
+[2026-12-23T22:34:20.290Z] Starting re-verification sweep #69
+[2026-12-23T22:34:20.872Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:34:21.414Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:34:21.918Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:34:22.325Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:34:23.266Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:34:23.833Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:34:24.754Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:34:25.378Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:34:25.794Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:34:25.797Z] Sweep #69 complete. Waiting 180s before next sweep.
+[2026-12-23T22:37:25.804Z] Starting re-verification sweep #70
+[2026-12-23T22:37:26.386Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:37:27.015Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:37:27.786Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:37:28.602Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:37:29.650Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:37:30.199Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:37:30.861Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:37:31.600Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:37:32.068Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:37:32.071Z] Sweep #70 complete. Waiting 180s before next sweep.
+[2026-12-23T22:40:32.088Z] Starting re-verification sweep #71
+[2026-12-23T22:40:32.801Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:40:33.461Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:40:34.177Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:40:34.861Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:40:35.721Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:40:36.175Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:40:36.687Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:40:37.411Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:40:37.823Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:40:37.827Z] Sweep #71 complete. Waiting 180s before next sweep.
+[2026-12-23T22:43:37.833Z] Starting re-verification sweep #72
+[2026-12-23T22:43:38.603Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:43:39.319Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:43:39.977Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:43:40.617Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:43:41.709Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:43:42.279Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:43:43.210Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:43:44.146Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:43:44.804Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:43:44.810Z] Sweep #72 complete. Waiting 180s before next sweep.
+[2026-12-23T22:46:44.821Z] Starting re-verification sweep #73
+[2026-12-23T22:46:45.579Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:46:46.388Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:46:47.438Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:46:48.216Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:46:48.981Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:46:49.415Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:46:50.061Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:46:50.809Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:46:51.353Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:46:51.355Z] Sweep #73 complete. Waiting 180s before next sweep.
+[2026-12-23T22:49:51.365Z] Starting re-verification sweep #74
+[2026-12-23T22:49:52.040Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:49:52.699Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:49:53.489Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:49:54.154Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:49:55.178Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:49:55.838Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:49:56.561Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:49:57.345Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:49:57.979Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:49:57.984Z] Sweep #74 complete. Waiting 180s before next sweep.
+[2026-12-23T22:52:58.000Z] Starting re-verification sweep #75
+[2026-12-23T22:52:58.877Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:52:59.482Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:53:00.139Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:53:00.830Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:53:01.636Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:53:02.092Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:53:02.756Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:53:03.348Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:53:03.847Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:53:03.848Z] Sweep #75 complete. Waiting 180s before next sweep.
+[2026-12-23T22:56:03.848Z] Starting re-verification sweep #76
+[2026-12-23T22:56:04.645Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:56:05.443Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:56:06.263Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:56:07.136Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:56:08.234Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:56:08.866Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:56:09.774Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:56:10.652Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:56:11.163Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:56:11.167Z] Sweep #76 complete. Waiting 180s before next sweep.
+[2026-12-23T22:59:11.185Z] Starting re-verification sweep #77
+[2026-12-23T22:59:11.956Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T22:59:12.507Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T22:59:13.396Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T22:59:14.087Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T22:59:15.086Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T22:59:15.728Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T22:59:16.432Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T22:59:17.203Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T22:59:17.631Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T22:59:17.634Z] Sweep #77 complete. Waiting 180s before next sweep.
+[2026-12-23T23:02:17.642Z] Starting re-verification sweep #78
+[2026-12-23T23:02:18.417Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:02:18.890Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:02:19.371Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:02:19.802Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:02:20.570Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:02:21.047Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:02:21.533Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:02:22.135Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:02:22.640Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:02:22.642Z] Sweep #78 complete. Waiting 180s before next sweep.
+[2026-12-23T23:05:22.644Z] Starting re-verification sweep #79
+[2026-12-23T23:05:23.390Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:05:24.165Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:05:24.959Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:05:25.848Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:05:26.714Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:05:27.151Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:05:27.748Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:05:28.398Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:05:28.873Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:05:28.876Z] Sweep #79 complete. Waiting 180s before next sweep.
+[2026-12-23T23:08:28.891Z] Starting re-verification sweep #80
+[2026-12-23T23:08:29.569Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:08:30.334Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:08:31.186Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:08:32.009Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:08:32.782Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:08:33.304Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:08:34.184Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:08:35.081Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:08:35.561Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:08:35.635Z] Sweep #80 complete. Waiting 180s before next sweep.
+[2026-12-23T23:11:35.641Z] Starting re-verification sweep #81
+[2026-12-23T23:11:36.466Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:11:36.937Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:11:37.424Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:11:38.082Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:11:39.123Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:11:39.758Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:11:40.612Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:11:41.496Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:11:41.996Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:11:42.000Z] Sweep #81 complete. Waiting 180s before next sweep.
+[2026-12-23T23:14:42.013Z] Starting re-verification sweep #82
+[2026-12-23T23:14:42.741Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:14:43.494Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:14:43.998Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:14:44.784Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:14:45.830Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:14:46.440Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:14:47.201Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:14:48.199Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:14:48.650Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:14:48.652Z] Sweep #82 complete. Waiting 180s before next sweep.
+[2026-12-23T23:17:48.663Z] Starting re-verification sweep #83
+[2026-12-23T23:17:49.203Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:17:49.654Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:17:50.112Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:17:50.452Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:17:50.988Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:17:51.476Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:17:52.252Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:17:52.740Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:17:53.210Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:17:53.213Z] Sweep #83 complete. Waiting 180s before next sweep.
+[2026-12-23T23:20:53.227Z] Starting re-verification sweep #84
+[2026-12-23T23:20:53.950Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:20:54.489Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:20:55.065Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:20:55.746Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:20:56.818Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:20:57.381Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:20:58.173Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:20:58.807Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:20:59.195Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:20:59.201Z] Sweep #84 complete. Waiting 180s before next sweep.
+[2026-12-23T23:23:59.211Z] Starting re-verification sweep #85
+[2026-12-23T23:23:59.963Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:24:00.639Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:24:01.454Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:24:02.236Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:24:03.269Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:24:03.951Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:24:04.797Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:24:05.655Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:24:06.043Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:24:06.046Z] Sweep #85 complete. Waiting 180s before next sweep.
+[2026-12-23T23:27:06.061Z] Starting re-verification sweep #86
+[2026-12-23T23:27:06.584Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:27:07.030Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:27:07.546Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:27:08.189Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:27:09.192Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:27:09.832Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:27:10.710Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:27:11.389Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:27:11.669Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:27:11.671Z] Sweep #86 complete. Waiting 180s before next sweep.
+[2026-12-23T23:30:11.678Z] Starting re-verification sweep #87
+[2026-12-23T23:30:12.427Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:30:13.240Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:30:14.255Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:30:15.113Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:30:15.986Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:30:16.596Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:30:17.377Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:30:18.036Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:30:18.523Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:30:18.525Z] Sweep #87 complete. Waiting 180s before next sweep.
+[2026-12-23T23:33:18.527Z] Starting re-verification sweep #88
+[2026-12-23T23:33:19.082Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:33:19.805Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:33:20.647Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:33:21.606Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:33:22.814Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:33:23.436Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:33:24.269Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:33:25.091Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:33:25.693Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:33:25.697Z] Sweep #88 complete. Waiting 180s before next sweep.
+[2026-12-23T23:36:25.711Z] Starting re-verification sweep #89
+[2026-12-23T23:36:26.236Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:36:26.814Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:36:27.375Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:36:28.060Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:36:29.022Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:36:29.604Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:36:30.332Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:36:31.176Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:36:31.703Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:36:31.705Z] Sweep #89 complete. Waiting 180s before next sweep.
+[2026-12-23T23:39:31.721Z] Starting re-verification sweep #90
+[2026-12-23T23:39:32.588Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:39:33.384Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:39:34.187Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:39:34.679Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:39:35.323Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:39:35.835Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:39:36.467Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:39:37.286Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:39:37.910Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:39:37.913Z] Sweep #90 complete. Waiting 180s before next sweep.
+[2026-12-23T23:42:37.917Z] Starting re-verification sweep #91
+[2026-12-23T23:42:38.695Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:42:39.364Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:42:39.912Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:42:40.543Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:42:41.586Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:42:42.185Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:42:42.739Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:42:43.529Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:42:44.124Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:42:44.127Z] Sweep #91 complete. Waiting 180s before next sweep.
+[2026-12-23T23:45:44.143Z] Starting re-verification sweep #92
+[2026-12-23T23:45:44.747Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:45:45.277Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:45:45.797Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:45:46.315Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:45:47.370Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:45:48.049Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:45:48.887Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:45:49.761Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:45:50.337Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:45:50.340Z] Sweep #92 complete. Waiting 180s before next sweep.
+[2026-12-23T23:48:50.354Z] Starting re-verification sweep #93
+[2026-12-23T23:48:50.968Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:48:51.798Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:48:52.756Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:48:53.696Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:48:54.998Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:48:55.589Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:48:56.422Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:48:57.247Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:48:57.770Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:48:57.775Z] Sweep #93 complete. Waiting 180s before next sweep.
+[2026-12-23T23:51:57.787Z] Starting re-verification sweep #94
+[2026-12-23T23:51:58.467Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:51:59.382Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:52:00.429Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:52:01.321Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:52:02.510Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:52:03.133Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:52:03.990Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:52:04.803Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:52:05.440Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:52:05.443Z] Sweep #94 complete. Waiting 180s before next sweep.
+[2026-12-23T23:55:05.457Z] Starting re-verification sweep #95
+[2026-12-23T23:55:06.210Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:55:06.982Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:55:07.921Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:55:08.563Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:55:09.401Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:55:09.863Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:55:10.623Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:55:11.415Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:55:11.959Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:55:11.961Z] Sweep #95 complete. Waiting 180s before next sweep.
+[2026-12-23T23:58:11.965Z] Starting re-verification sweep #96
+[2026-12-23T23:58:12.602Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-23T23:58:13.075Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-23T23:58:13.689Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-23T23:58:14.358Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-23T23:58:15.301Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-23T23:58:15.776Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-23T23:58:16.446Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-23T23:58:17.329Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-23T23:58:17.906Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-23T23:58:17.910Z] Sweep #96 complete. Waiting 180s before next sweep.
+[2026-12-24T00:01:17.918Z] Starting re-verification sweep #97
+[2026-12-24T00:01:18.561Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:01:19.202Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:01:20.058Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:01:20.922Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:01:22.040Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:01:22.639Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:01:23.290Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:01:24.041Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:01:24.682Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:01:24.685Z] Sweep #97 complete. Waiting 180s before next sweep.
+[2026-12-24T00:04:24.694Z] Starting re-verification sweep #98
+[2026-12-24T00:04:25.266Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:04:25.748Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:04:26.169Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:04:26.578Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:04:27.355Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:04:27.981Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:04:28.841Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:04:29.751Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:04:30.428Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:04:30.431Z] Sweep #98 complete. Waiting 180s before next sweep.
+[2026-12-24T00:07:30.435Z] Starting re-verification sweep #99
+[2026-12-24T00:07:30.970Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:07:31.477Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:07:32.115Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:07:32.701Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:07:33.540Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:07:34.034Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:07:34.681Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:07:35.184Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:07:35.715Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:07:35.717Z] Sweep #99 complete. Waiting 180s before next sweep.
+[2026-12-24T00:10:35.733Z] Starting re-verification sweep #100
+[2026-12-24T00:10:36.300Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:10:36.844Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:10:37.673Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:10:38.543Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:10:39.440Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:10:40.087Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:10:40.954Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:10:41.757Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:10:42.207Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:10:42.210Z] Sweep #100 complete. Waiting 180s before next sweep.
+[2026-12-24T00:13:42.210Z] Starting re-verification sweep #101
+[2026-12-24T00:13:42.771Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:13:43.236Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:13:43.763Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:13:44.127Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:13:44.915Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:13:45.490Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:13:46.454Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:13:47.295Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:13:47.869Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:13:47.871Z] Sweep #101 complete. Waiting 180s before next sweep.
+[2026-12-24T00:16:47.886Z] Starting re-verification sweep #102
+[2026-12-24T00:16:48.600Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:16:49.268Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:16:50.299Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:16:51.183Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:16:52.190Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:16:52.794Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:16:53.620Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:16:54.445Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:16:55.081Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:16:55.085Z] Sweep #102 complete. Waiting 180s before next sweep.
+[2026-12-24T00:19:55.087Z] Starting re-verification sweep #103
+[2026-12-24T00:19:55.724Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:19:56.476Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:19:57.470Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:19:58.483Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:19:59.460Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:20:00.125Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:20:00.996Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:20:01.785Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:20:02.323Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:20:02.398Z] Sweep #103 complete. Waiting 180s before next sweep.
+[2026-12-24T00:23:02.412Z] Starting re-verification sweep #104
+[2026-12-24T00:23:03.119Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:23:03.862Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:23:04.834Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:23:05.684Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:23:06.618Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:23:07.205Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:23:08.107Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:23:08.908Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:23:09.586Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:23:09.591Z] Sweep #104 complete. Waiting 180s before next sweep.
+[2026-12-24T00:26:09.599Z] Starting re-verification sweep #105
+[2026-12-24T00:26:10.339Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:26:11.014Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:26:11.935Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:26:12.866Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:26:14.056Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:26:14.622Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:26:15.490Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:26:16.256Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:26:16.713Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:26:16.716Z] Sweep #105 complete. Waiting 180s before next sweep.
+[2026-12-24T00:29:16.730Z] Starting re-verification sweep #106
+[2026-12-24T00:29:17.257Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:29:17.757Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:29:18.284Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:29:18.712Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:29:19.524Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:29:20.127Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:29:20.955Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:29:21.763Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:29:22.233Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:29:22.237Z] Sweep #106 complete. Waiting 180s before next sweep.
+[2026-12-24T00:32:22.242Z] Starting re-verification sweep #107
+[2026-12-24T00:32:22.964Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:32:23.833Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:32:24.843Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:32:25.654Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:32:26.437Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:32:26.946Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:32:27.544Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:32:28.340Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:32:28.797Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:32:28.800Z] Sweep #107 complete. Waiting 180s before next sweep.
+[2026-12-24T00:35:28.812Z] Starting re-verification sweep #108
+[2026-12-24T00:35:29.525Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:35:30.330Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:35:31.381Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:35:32.225Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:35:33.230Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:35:33.776Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:35:34.415Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:35:35.069Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:35:35.660Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:35:35.666Z] Sweep #108 complete. Waiting 180s before next sweep.
+[2026-12-24T00:38:35.672Z] Starting re-verification sweep #109
+[2026-12-24T00:38:36.532Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:38:37.406Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:38:38.256Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:38:38.840Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:38:39.929Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:38:40.445Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:38:41.140Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:38:41.774Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:38:42.195Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:38:42.199Z] Sweep #109 complete. Waiting 180s before next sweep.
+[2026-12-24T00:41:42.200Z] Starting re-verification sweep #110
+[2026-12-24T00:41:42.984Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:41:43.472Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:41:43.971Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:41:44.514Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:41:45.324Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:41:45.903Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:41:46.828Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:41:47.692Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:41:48.331Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:41:48.334Z] Sweep #110 complete. Waiting 180s before next sweep.
+[2026-12-24T00:44:48.350Z] Starting re-verification sweep #111
+[2026-12-24T00:44:49.111Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:44:49.921Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:44:50.714Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:44:51.498Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:44:52.275Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:44:52.743Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:44:53.330Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:44:54.151Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:44:54.674Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:44:54.677Z] Sweep #111 complete. Waiting 180s before next sweep.
+[2026-12-24T00:47:54.683Z] Starting re-verification sweep #112
+[2026-12-24T00:47:55.409Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:47:56.110Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:47:56.680Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:47:57.391Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:47:58.267Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:47:58.823Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:47:59.682Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:48:00.308Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:48:00.764Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:48:00.767Z] Sweep #112 complete. Waiting 180s before next sweep.
+[2026-12-24T00:51:00.774Z] Starting re-verification sweep #113
+[2026-12-24T00:51:01.256Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:51:01.692Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:51:02.135Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:51:02.473Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:51:03.183Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:51:03.800Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:51:04.523Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:51:05.242Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:51:05.714Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:51:05.716Z] Sweep #113 complete. Waiting 180s before next sweep.
+[2026-12-24T00:54:05.721Z] Starting re-verification sweep #114
+[2026-12-24T00:54:06.209Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:54:06.646Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:54:07.185Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:54:07.712Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:54:08.457Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:54:08.833Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:54:09.534Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:54:10.280Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:54:10.695Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:54:10.698Z] Sweep #114 complete. Waiting 180s before next sweep.
+[2026-12-24T00:57:10.705Z] Starting re-verification sweep #115
+[2026-12-24T00:57:11.484Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T00:57:11.999Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T00:57:12.426Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T00:57:13.033Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T00:57:13.900Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T00:57:14.365Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T00:57:15.136Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T00:57:15.956Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T00:57:16.402Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T00:57:16.406Z] Sweep #115 complete. Waiting 180s before next sweep.
+[2026-12-24T01:00:16.417Z] Starting re-verification sweep #116
+[2026-12-24T01:00:17.218Z] Sweep re-verification for counter: kill rate 100.0%
+[2026-12-24T01:00:17.698Z] Sweep re-verification for shift_register: kill rate 100.0%
+[2026-12-24T01:00:18.278Z] Sweep re-verification for alu: kill rate 75.0%
+[2026-12-24T01:00:18.907Z] Sweep re-verification for edge_detector: kill rate 100.0%
+[2026-12-24T01:00:19.866Z] Sweep re-verification for parity_checker: kill rate 75.0%
+[2026-12-24T01:00:20.274Z] Sweep re-verification for mux: kill rate 50.0%
+[2026-12-24T01:00:20.970Z] Sweep re-verification for decoder: kill rate 66.7%
+[2026-12-24T01:00:21.868Z] Sweep re-verification for pwm_timer: kill rate 100.0%
+[2026-12-24T01:00:22.511Z] Sweep re-verification for seq_detector_fsm: kill rate 50.0%
+[2026-12-24T01:00:22.516Z] Sweep #116 complete. Waiting 23s before next sweep.
+[2026-12-24T01:00:45.474Z] Night shift finished successfully. Total runtime: 21600.0s

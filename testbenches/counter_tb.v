@@ -24,129 +24,93 @@ module counter_tb;
         .zero(zero)
     );
 
-    // Clock generation: 10ns period
+    // Clock generation: 10ns period (100MHz)
     always #5 clk = ~clk;
 
-    // Model expected count to track state properly
-    reg [WIDTH-1:0] expected_count;
+    // Task to check expected values
+    task check_output;
+        input [WIDTH-1:0] expected_count;
+        input             expected_zero;
+        begin
+            #1; // Sample shortly after rising edge
+            if (count !== expected_count || zero !== expected_zero) begin
+                $display("FAIL: Time=%0t | rst=%b en=%b up=%b | Got count=%0d (hex %h), zero=%b | Expected count=%0d (hex %h), zero=%b",
+                         $time, rst, en, up, count, count, zero, expected_count, expected_count, expected_zero);
+                $finish;
+            end else begin
+                $display("PASS: Time=%0t | count=%0d, zero=%b", $time, count, zero);
+            end
+        end
+    endtask
 
     initial begin
-        $display("INFO: Starting Counter Testbench");
-
         // Initialize signals
         clk = 0;
         rst = 0;
         en  = 0;
         up  = 0;
-        expected_count = 0;
 
-        // -------------------------------------------------------------
+        $display("--- Starting Counter Testbench ---");
+
         // Test 1: Synchronous Reset
-        // -------------------------------------------------------------
         @(posedge clk);
-        #1;
         rst = 1;
-        expected_count = 0;
-        
+        en  = 1;
+        up  = 1;
         @(posedge clk);
-        #1;
+        check_output(4'd0, 1'b1);
+
+        // Deassert reset
         rst = 0;
-        
-        if (count !== expected_count || zero !== (expected_count == 0)) begin
-            $display("FAIL: Test 1 (Synchronous Reset) failed. Expected count=%0d, got count=%0d, zero=%b", 
-                     expected_count, count, zero);
-            $finish;
-        end else begin
-            $display("PASS: Test 1 (Synchronous Reset) passed.");
-        end
 
-        // -------------------------------------------------------------
-        // Test 2: Count Up (Verify exact increments)
-        // -------------------------------------------------------------
-        // Set up to count up
-        en = 1;
+        // Test 2: Counting Up from zero
+        // Enable is high, up is high
+        $display("--- Testing Count Up ---");
         up = 1;
-
-        // Let's do 5 increments and check each one explicitly
-        repeat (5) begin
-            @(posedge clk);
-            expected_count = expected_count + 1'b1;
-            #1; // small delay to allow outputs to settle after clock edge
-            
-            if (count !== expected_count || zero !== (expected_count == 0)) begin
-                $display("FAIL: Test 2 (Count Up) failed. Expected count=%0d, got count=%0d, zero=%b", 
-                         expected_count, count, zero);
-                $finish;
-            end
-        end
-        $display("PASS: Test 2 (Count Up) passed.");
-
-        // -------------------------------------------------------------
-        // Test 3: Disable / Hold state
-        // -------------------------------------------------------------
-        en = 0; // disable counting
-        @(posedge clk);
-        @(posedge clk);
-        // expected_count should remain unchanged
-        #1;
-        if (count !== expected_count) begin
-            $display("FAIL: Test 3 (Hold/Disable) failed. Expected count=%0d, got count=%0d", 
-                     expected_count, count);
-            $finish;
-        end else begin
-            $display("PASS: Test 3 (Hold/Disable) passed.");
-        end
-
-        // -------------------------------------------------------------
-        // Test 4: Count Down
-        // -------------------------------------------------------------
         en = 1;
-        up = 0; // count down
 
-        repeat (3) begin
-            @(posedge clk);
-            expected_count = expected_count - 1'b1;
-            #1;
-            if (count !== expected_count) begin
-                $display("FAIL: Test 4 (Count Down) failed. Expected count=%0d, got count=%0d", 
-                         expected_count, count);
-                $finish;
-            end
-        end
-        $display("PASS: Test 4 (Count Down) passed.");
+        @(posedge clk); check_output(4'd1, 1'b0);
+        @(posedge clk); check_output(4'd2, 1'b0);
+        @(posedge clk); check_output(4'd3, 1'b0);
+        @(posedge clk); check_output(4'd4, 1'b0);
 
-        // -------------------------------------------------------------
-        // Test 5: Underflow and Zero Flag check
-        // -------------------------------------------------------------
-        // Count down until zero is reached
-        while (expected_count > 0) begin
-            @(posedge clk);
-            expected_count = expected_count - 1'b1;
-            #1;
-        end
+        // Test 3: Disable hold state (en = 0)
+        $display("--- Testing Enable Low (Hold) ---");
+        en = 0;
+        @(posedge clk); check_output(4'd4, 1'b0);
+        @(posedge clk); check_output(4'd4, 1'b0);
 
-        // Now count should be 0 and zero flag should be 1
-        if (count !== 0 || zero !== 1'b1) begin
-            $display("FAIL: Test 5 (Zero Flag at 0) failed. Expected count=0, got count=%0d; Expected zero=1, got zero=%b", 
-                     count, zero);
-            $finish;
-        end else begin
-            $display("PASS: Test 5 (Zero Flag at 0) passed.");
-        end
+        // Test 4: Counting Down
+        $display("--- Testing Count Down ---");
+        en = 1;
+        up = 0;
+        @(posedge clk); check_output(4'd3, 1'b0);
+        @(posedge clk); check_output(4'd2, 1'b0);
+        @(posedge clk); check_output(4'd1, 1'b0);
+        @(posedge clk); check_output(4'd0, 1'b1); // Reaches zero, zero flag should assert
 
-        // Underflow: count down from 0 to 15 (for 4-bit)
+        // Test 5: Underflow rollover (0 - 1 = 15)
+        $display("--- Testing Underflow Rollover ---");
+        @(posedge clk); check_output(4'd15, 1'b0);
+        @(posedge clk); check_output(4'd14, 1'b0);
+
+        // Test 6: Count back up to wrap around (15 + 1 = 0)
+        $display("--- Testing Overflow Rollover ---");
+        up = 1;
+        // Fast forward near max count
+        // Currently at 14, go to 15 then 0
+        @(posedge clk); check_output(4'd15, 1'b0);
+        @(posedge clk); check_output(4'd0, 1'b1);
+        @(posedge clk); check_output(4'd1, 1'b0);
+
+        // Test 7: Asynchronous application of reset mid-operation
+        $display("--- Testing Mid-operation Reset ---");
         @(posedge clk);
-        expected_count = expected_count - 1'b1; // Underflows to 4'hF
-        #1;
-        if (count !== expected_count || zero !== 1'b0) begin
-            $display("FAIL: Test 5 (Underflow) failed. Expected count=%0d, got count=%0d; Expected zero=0, got zero=%b", 
-                     expected_count, count, zero);
-            $finish;
-        end else begin
-            $display("PASS: Test 5 (Underflow) passed.");
-        end
+        rst = 1;
+        @(posedge clk);
+        check_output(4'd0, 1'b1);
 
-        $display("INFO: All tests passed successfully.");
+        $display("--- ALL TESTS PASSED SUCCESSFULLY ---");
         $finish;
     end
 

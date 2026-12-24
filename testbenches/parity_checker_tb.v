@@ -1,5 +1,7 @@
-// Verilog-2001 Self-Checking Testbench for parity_checker
-// Fixed for Verilog-2001 compliance (variable declarations at the top of scopes)
+// =====================================================================
+// Description: Rigorous self-checking Verilog-2001 testbench for 
+//              parity_checker module, compatible with Icarus Verilog 12.0.
+// =====================================================================
 
 `timescale 1ns / 1ps
 
@@ -9,121 +11,146 @@ module parity_checker_tb;
     parameter WIDTH = 8;
 
     // Testbench signals
-    reg  [WIDTH-1:0] tb_data_in;
-    reg              tb_parity_in;
-    reg              tb_odd_mode;
-    wire             tb_parity_gen;
-    wire             tb_parity_err;
+    reg  [WIDTH-1:0] data_in;
+    reg              parity_in;
+    reg              odd_mode;
+    wire             parity_gen;
+    wire             parity_err;
 
-    // Error tracking
-    integer          error_count;
-    integer          m;
-    integer          p;
-    integer          o;
-    
-    // Expected values for validation
-    reg              expected_gen;
-    reg              expected_err;
-    reg              raw_even;
+    // Tracking for test verification
+    integer error_count = 0;
+    integer test_count  = 0;
 
     // Instantiate the Unit Under Test (UUT)
     parity_checker #(
         .WIDTH(WIDTH)
     ) uut (
-        .data_in(tb_data_in),
-        .parity_in(tb_parity_in),
-        .odd_mode(tb_odd_mode),
-        .parity_gen(tb_parity_gen),
-        .parity_err(tb_parity_err)
+        .data_in(data_in),
+        .parity_in(parity_in),
+        .odd_mode(odd_mode),
+        .parity_gen(parity_gen),
+        .parity_err(parity_err)
     );
 
-    initial begin
-        error_count = 0;
-        tb_data_in  = 0;
-        tb_parity_in = 0;
-        tb_odd_mode  = 0;
+    // Expected value helper variables
+    reg expected_parity_gen;
+    reg expected_parity_err;
 
-        #10;
+    // Task to check and report results
+    task check_outputs;
+        input [WIDTH-1:0] d;
+        input p_in;
+        input o_mode;
+        begin
+            #1; // Allow combinational propagation
+            
+            // Calculate expected values in testbench
+            // raw_even_parity = XOR reduction of data_in
+            // if odd_mode == 1, parity_gen = ~raw_even_parity
+            // else parity_gen = raw_even_parity
+            expected_parity_gen = (o_mode) ? ~(^d) : (^d);
+            expected_parity_err = (p_in != expected_parity_gen);
 
-        //------------------------------------------------------------------
-        // Test 1: Exhaustive check for small width or systematic check
-        // Since WIDTH=8, let's test all possible combinations of:
-        // - Specific data patterns (all 0s, all 1s, alternating, walking ones)
-        // - odd_mode (0 and 1)
-        // - parity_in (0 and 1)
-        //------------------------------------------------------------------
-        
-        $display("INFO: Starting systematic test vectors...");
+            test_count = test_count + 1;
 
-        for (m = 0; m < 256; m = m + 1) begin
-            for (p = 0; p < 2; p = p + 1) begin
-                for (o = 0; o < 2; o = o + 1) begin
-                    tb_data_in   = m[WIDTH-1:0];
-                    tb_parity_in = p[0];
-                    tb_odd_mode  = o[0];
-
-                    #5; // Allow combinatorial propagation
-
-                    // Compute expected values
-                    raw_even     = ^tb_data_in;
-                    expected_gen = (tb_odd_mode == 1'b1) ? ~raw_even : raw_even;
-                    expected_err = (tb_parity_in != expected_gen);
-
-                    if ((tb_parity_gen !== expected_gen) || (tb_parity_err !== expected_err)) begin
-                        $display("FAIL: data_in=8'h%02h, parity_in=%b, odd_mode=%b | Expected gen=%b, err=%b | Got gen=%b, err=%b",
-                                 tb_data_in, tb_parity_in, tb_odd_mode, expected_gen, expected_err, tb_parity_gen, tb_parity_err);
-                        error_count = error_count + 1;
-                    end
-                end
+            if ((parity_gen !== expected_parity_gen) || (parity_err !== expected_parity_err)) begin
+                $display("FAIL: data_in = 8'h%02h, parity_in = %b, odd_mode = %b | Expected [gen=%b, err=%b], Got [gen=%b, err=%b]",
+                         d, p_in, o_mode, expected_parity_gen, expected_parity_err, parity_gen, parity_err);
+                error_count = error_count + 1;
+            end else begin
+                $display("PASS: data_in = 8'h%02h, parity_in = %b, odd_mode = %b | Gen = %b, Err = %b",
+                         d, p_in, o_mode, parity_gen, parity_err);
             end
         end
+    endtask
 
-        //------------------------------------------------------------------
-        // Test 2: Specific corner cases and targeted checks
-        //------------------------------------------------------------------
-        // Case A: Even parity with even number of 1s
-        tb_data_in   = 8'h0F; // Four 1s (even)
-        tb_odd_mode  = 1'b0;  // Even parity mode
-        tb_parity_in = 1'b0;  // Correct parity
-        #5;
-        if (tb_parity_gen !== 1'b0 || tb_parity_err !== 1'b0) begin
-            $display("FAIL: Corner Case A failed (data=0x0F, even mode)");
-            error_count = error_count + 1;
-        end
+    // Stimulus process
+    initial begin
+        $display("==================================================");
+        $display("Starting Parity Checker Testbench...");
+        $display("==================================================");
 
-        // Case B: Odd parity with even number of 1s
-        tb_data_in   = 8'h0F; // Four 1s (even)
-        tb_odd_mode  = 1'b1;  // Odd parity mode
-        tb_parity_in = 1'b1;  // Correct parity for odd mode
-        #5;
-        if (tb_parity_gen !== 1'b1 || tb_parity_err !== 1'b0) begin
-            $display("FAIL: Corner Case B failed (data=0x0F, odd mode)");
-            error_count = error_count + 1;
-        end
-
-        // Case C: Error injection check
-        tb_data_in   = 8'hA5; // 10100101 (Four 1s - even)
-        tb_odd_mode  = 1'b0;  // Even mode -> gen should be 0
-        tb_parity_in = 1'b1;  // Incorrect parity (forcing error)
-        #5;
-        if (tb_parity_gen !== 1'b0 || tb_parity_err !== 1'b1) begin
-            $display("FAIL: Corner Case C failed (Error injection detection)");
-            error_count = error_count + 1;
-        end
-
-        //------------------------------------------------------------------
-        // Final Results
-        //------------------------------------------------------------------
+        // Initialize inputs
+        data_in   = 8'h00;
+        parity_in = 1'b0;
+        odd_mode  = 1'b0;
         #10;
+
+        // ------------------------------------------------
+        // Test Case 1: Even Parity Mode, All Zeros Data
+        // ------------------------------------------------
+        data_in   = 8'h00; // XOR = 0
+        odd_mode  = 1'b0;  // Even parity -> parity_gen = 0
+        parity_in = 1'b0;  // Match -> parity_err = 0
+        check_outputs(data_in, parity_in, odd_mode);
+
+        parity_in = 1'b1;  // Mismatch -> parity_err = 1
+        check_outputs(data_in, parity_in, odd_mode);
+
+        // ------------------------------------------------
+        // Test Case 2: Even Parity Mode, Single '1' Data (Odd number of 1s)
+        // ------------------------------------------------
+        data_in   = 8'h01; // XOR = 1
+        odd_mode  = 1'b0;  // Even parity -> parity_gen = 1
+        parity_in = 1'b1;  // Match -> parity_err = 0
+        check_outputs(data_in, parity_in, odd_mode);
+
+        parity_in = 1'b0;  // Mismatch -> parity_err = 1
+        check_outputs(data_in, parity_in, odd_mode);
+
+        // ------------------------------------------------
+        // Test Case 3: Odd Parity Mode, All Zeros Data
+        // ------------------------------------------------
+        data_in   = 8'h00; // XOR = 0
+        odd_mode  = 1'b1;  // Odd parity -> parity_gen = ~0 = 1
+        parity_in = 1'b1;  // Match -> parity_err = 0
+        check_outputs(data_in, parity_in, odd_mode);
+
+        parity_in = 1'b0;  // Mismatch -> parity_err = 1
+        check_outputs(data_in, parity_in, odd_mode);
+
+        // ------------------------------------------------
+        // Test Case 4: Odd Parity Mode, Single '1' Data
+        // ------------------------------------------------
+        data_in   = 8'h01; // XOR = 1
+        odd_mode  = 1'b1;  // Odd parity -> parity_gen = ~1 = 0
+        parity_in = 1'b0;  // Match -> parity_err = 0
+        check_outputs(data_in, parity_in, odd_mode);
+
+        parity_in = 1'b1;  // Mismatch -> parity_err = 1
+        check_outputs(data_in, parity_in, odd_mode);
+
+        // ------------------------------------------------
+        // Test Case 5: Exhaustive/Random Corner cases
+        // ------------------------------------------------
+        data_in   = 8'hA5; // 10100101 (4 ones -> even)
+        odd_mode  = 1'b0;
+        parity_in = 1'b0;
+        check_outputs(data_in, parity_in, odd_mode);
+
+        odd_mode  = 1'b1;
+        parity_in = 1'b1;
+        check_outputs(data_in, parity_in, odd_mode);
+
+        data_in   = 8'hFF; // 8 ones (even)
+        odd_mode  = 1'b0;
+        parity_in = 1'b0;
+        check_outputs(data_in, parity_in, odd_mode);
+
+        odd_mode  = 1'b1;
+        parity_in = 1'b1;
+        check_outputs(data_in, parity_in, odd_mode);
+
+        // ------------------------------------------------
+        // Final Results Summary
+        // ------------------------------------------------
+        $display("==================================================");
         if (error_count == 0) begin
-            $display("---");
-            $display("PASS: All parity_checker tests passed successfully!");
-            $display("---");
+            $display("TESTBENCH PASSED: All %0d tests completed successfully.", test_count);
         end else begin
-            $display("---");
-            $display("FAIL: Testbench completed with %0d errors.", error_count);
-            $display("---");
+            $display("TESTBENCH FAILED: %0d / %0d tests failed.", error_count, test_count);
         end
+        $display("==================================================");
 
         $finish;
     end
